@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARENA MMA | Resmi Şampiyonluk, Turnuva ve Sporcu Portalı</title>
+  <title>ARENA MMA | Resmi Şampiyonluk, Simülatör ve Turnuva Portalı</title>
   <style>
     :root {
       --bg-main: #07090e;
@@ -17,6 +17,7 @@
       --gold-light: #fcd34d;
       --gold-glow: rgba(245, 158, 11, 0.22);
       --blue: #3b82f6;
+      --blue-glow: rgba(59, 130, 246, 0.25);
       --green: #10b981;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
@@ -40,7 +41,7 @@
       color: var(--text-main);
       line-height: 1.6;
       overflow-x: hidden;
-      padding-bottom: 4.5rem;
+      padding-bottom: 4.6rem;
     }
 
     @media (min-width: 769px) {
@@ -59,26 +60,26 @@
       position: sticky;
       top: 0;
       z-index: 70;
-      background: rgba(7, 9, 14, 0.92);
+      background: rgba(7, 9, 14, 0.93);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-container {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 0.85rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 0.75rem;
     }
 
     .logo {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      font-size: 1.35rem;
+      gap: 0.55rem;
+      font-size: 1.3rem;
       font-weight: 900;
       letter-spacing: 1px;
     }
@@ -101,9 +102,9 @@
     .desktop-nav ul {
       display: flex;
       list-style: none;
-      gap: 1.35rem;
+      gap: 1.15rem;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .desktop-nav a {
@@ -115,20 +116,33 @@
       color: var(--text-main);
     }
 
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
     .header-pill {
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--gold-light);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       padding: 0.35rem 0.75rem;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
+      white-space: nowrap;
     }
 
-    @media (max-width: 768px) {
+    .rank-tier-pill {
+      background: rgba(225, 29, 72, 0.14);
+      border-color: rgba(225, 29, 72, 0.4);
+      color: #fda4af;
+    }
+
+    @media (max-width: 860px) {
       .desktop-nav {
         display: none;
       }
@@ -139,19 +153,19 @@
       display: none;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 860px) {
       .mobile-bottom-nav {
         position: fixed;
         bottom: 0;
         left: 0;
         right: 0;
         z-index: 80;
-        background: rgba(14, 18, 27, 0.96);
+        background: rgba(14, 18, 27, 0.97);
         backdrop-filter: blur(12px);
         border-top: 1px solid var(--border);
         display: grid;
         grid-template-columns: repeat(5, 1fr);
-        padding: 0.45rem 0.25rem;
+        padding: 0.45rem 0.2rem;
       }
 
       .mobile-bottom-nav a {
@@ -160,7 +174,7 @@
         align-items: center;
         justify-content: center;
         gap: 0.2rem;
-        font-size: 0.68rem;
+        font-size: 0.67rem;
         font-weight: 700;
         color: var(--text-muted);
         padding: 0.25rem;
@@ -176,11 +190,11 @@
     .hero {
       position: relative;
       background:
-        radial-gradient(circle at 82% 18%, rgba(225, 29, 72, 0.24), transparent 48%),
+        radial-gradient(circle at 82% 18%, rgba(225, 29, 72, 0.25), transparent 48%),
         radial-gradient(circle at 18% 82%, rgba(245, 158, 11, 0.14), transparent 46%),
         linear-gradient(180deg, #111726 0%, #07090e 100%);
       border-bottom: 1px solid var(--border);
-      padding: 2.75rem 1.25rem 3.25rem;
+      padding: 2.5rem 1.25rem 3.25rem;
     }
 
     .hero-inner {
@@ -196,7 +210,7 @@
       padding: 0.3rem;
       border-radius: 10px;
       gap: 0.3rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.4rem;
       flex-wrap: wrap;
       justify-content: center;
     }
@@ -227,10 +241,10 @@
       border: 1px solid rgba(225, 29, 72, 0.45);
       padding: 0.35rem 0.95rem;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: 1px;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
 
     .live-pill.completed {
@@ -259,7 +273,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.85rem, 4.5vw, 3.25rem);
+      font-size: clamp(1.85rem, 4.5vw, 3.2rem);
       font-weight: 900;
       line-height: 1.15;
       margin-bottom: 0.75rem;
@@ -272,8 +286,8 @@
       flex-wrap: wrap;
       gap: 0.65rem;
       color: var(--text-muted);
-      font-size: 0.86rem;
-      margin-bottom: 1.65rem;
+      font-size: 0.85rem;
+      margin-bottom: 1.6rem;
     }
 
     .hero-meta span {
@@ -286,7 +300,7 @@
     /* Main Event Headliner Showcase */
     .headliner-box {
       max-width: 780px;
-      margin: 0 auto 1.75rem;
+      margin: 0 auto 1.65rem;
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(20, 25, 38, 0.92) 50%, rgba(225, 29, 72, 0.12));
       border: 1px solid rgba(245, 158, 11, 0.38);
       border-radius: 16px;
@@ -389,6 +403,12 @@
       transform: translateY(-1px);
     }
 
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     .btn-outline {
       background: var(--bg-card);
       color: var(--text-main);
@@ -403,11 +423,11 @@
 
     /* Main Content */
     main {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 2.75rem 1.25rem 4rem;
       display: grid;
-      gap: 4.25rem;
+      gap: 4.5rem;
     }
 
     .section-header {
@@ -416,7 +436,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 0.85rem;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
       border-left: 4px solid var(--accent);
       padding-left: 0.9rem;
     }
@@ -661,6 +681,116 @@
       flex-wrap: wrap;
     }
 
+    /* Virtual Octagon Fight Simulator */
+    .sim-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .sim-selectors {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+      align-items: end;
+      margin-bottom: 1.25rem;
+    }
+
+    .sim-corner {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .sim-corner.red {
+      border-top: 3px solid var(--accent);
+    }
+
+    .sim-corner.blue {
+      border-top: 3px solid var(--blue);
+    }
+
+    .sim-corner label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.45rem;
+    }
+
+    .sim-corner.red label { color: #fda4af; }
+    .sim-corner.blue label { color: #93c5fd; }
+
+    .sim-select {
+      width: 100%;
+      background: var(--bg-main);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .sim-controls-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .sim-arena-display {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+
+    .sim-scoreboard {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.9rem;
+    }
+
+    .sim-stat-num {
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .sim-log {
+      max-height: 230px;
+      overflow-y: auto;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .sim-event {
+      background: var(--bg-card);
+      border-left: 3px solid var(--border);
+      padding: 0.55rem 0.8rem;
+      border-radius: 6px;
+    }
+
+    .sim-event.red-ev { border-left-color: var(--accent); }
+    .sim-event.blue-ev { border-left-color: var(--blue); }
+    .sim-event.finish-ev {
+      border-left-color: var(--gold);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+
     /* Interactive Grand Prix Bracket */
     .bracket-wrap {
       background: var(--bg-surface);
@@ -888,6 +1018,99 @@
     .trend-down { color: #f87171; font-size: 0.78rem; font-weight: 700; }
     .trend-same { color: var(--text-muted); font-size: 0.78rem; }
 
+    /* Interactive Tools Grid (Quiz + Weight Calculator) */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .tool-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+
+    .quiz-opt-btn {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      text-align: left;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+
+    .quiz-opt-btn.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--green);
+      color: #6ee7b7;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: rgba(225, 29, 72, 0.2);
+      border-color: var(--accent);
+      color: #fda4af;
+    }
+
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 0.65rem;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+      font-weight: 700;
+    }
+
+    .calc-field input {
+      width: 100%;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.65rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .calc-field input:focus {
+      border-color: var(--accent);
+    }
+
+    .calc-result-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 0.75rem;
+    }
+
     /* News & Weight Guide */
     .news-grid {
       display: grid;
@@ -944,7 +1167,7 @@
 
     .divisions-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 0.85rem;
       margin-top: 1.5rem;
     }
@@ -1126,10 +1349,10 @@
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 4.75rem;
+      bottom: 4.85rem;
       right: 1rem;
       left: 1rem;
-      max-width: 390px;
+      max-width: 400px;
       margin-left: auto;
       background: var(--green);
       color: #052e16;
@@ -1146,7 +1369,7 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
     }
 
-    @media (min-width: 769px) {
+    @media (min-width: 861px) {
       .toast {
         bottom: 1.5rem;
       }
@@ -1167,9 +1390,12 @@
     }
 
     @media (max-width: 680px) {
-      .headliner-box {
+      .headliner-box,
+      .sim-selectors,
+      .sim-scoreboard {
         grid-template-columns: 1fr;
         gap: 0.75rem;
+        text-align: center;
       }
       .fight-top {
         grid-template-columns: 1fr;
@@ -1187,6 +1413,12 @@
       }
       .pick-controls {
         justify-content: center;
+      }
+      .header-badges {
+        gap: 0.35rem;
+      }
+      .rank-tier-pill {
+        display: none;
       }
     }
   </style>
@@ -1207,14 +1439,19 @@
       <nav class="desktop-nav">
         <ul>
           <li><a href="#etkinlik">Maç Kartı</a></li>
+          <li><a href="#simulator">Sanal Kafes</a></li>
           <li><a href="#turnuva">Grand Prix</a></li>
           <li><a href="#sporcular">Sporcular</a></li>
           <li><a href="#siralamalar">Sıralamalar</a></li>
+          <li><a href="#araclar">Quiz &amp; Sıklet</a></li>
           <li><a href="#haberler">Haberler</a></li>
         </ul>
       </nav>
 
-      <div class="header-pill" id="fanPointsPill">Tahmin Puanı: 0 XP</div>
+      <div class="header-badges">
+        <div class="header-pill rank-tier-pill" id="fanRankPill">Çaylak Seyirci</div>
+        <div class="header-pill" id="fanPointsPill">0 XP</div>
+      </div>
     </div>
   </header>
 
@@ -1255,7 +1492,7 @@
   </section>
 
   <main>
-    <!-- Maç Kartı ve Pick'em -->
+    <!-- 1. Maç Kartı ve Pick'em -->
     <section id="etkinlik">
       <div class="section-header">
         <h2>Maç Kartı &amp; Tahmin Ligi</h2>
@@ -1264,7 +1501,7 @@
           <button class="tab-btn" data-card="prelims">Ön Elemeler</button>
         </div>
       </div>
-      <p class="section-sub">Sporcuların fiziksel verilerini kıyaslamak için maç kartına dokunun veya kazanan + bitiriş yöntemini seçerek XP toplayın.</p>
+      <p class="section-sub">Sporcuların fiziksel verilerini kıyaslamak için maç kartına dokunun veya kazanan + bitiriş yöntemini seçerek XP kazanın.</p>
 
       <div class="fight-list" id="fightList"></div>
 
@@ -1280,20 +1517,57 @@
       </div>
     </section>
 
-    <!-- Grand Prix Turnuva Ağacı -->
+    <!-- 2. Sanal Kafes: Canlı Maç Simülatörü -->
+    <section id="simulator">
+      <div class="section-header">
+        <h2>Sanal Kafes: Canlı Maç Simülatörü</h2>
+        <span class="fc-badge gold">+75 XP Simülasyon Ödülü</span>
+      </div>
+      <p class="section-sub">İstediğiniz iki sporcuyu seçin; vuruş isabeti, güreş savunması ve kondisyon istatistiklerine dayalı canlı maç simülasyonunu başlatın.</p>
+
+      <div class="sim-box">
+        <div class="sim-selectors">
+          <div class="sim-corner red">
+            <label for="simRedSelect">Kırmızı Köşe</label>
+            <select id="simRedSelect" class="sim-select"></select>
+          </div>
+          <div style="text-align:center; font-weight:900; color:var(--accent); font-size:1.2rem; padding-bottom:0.5rem;">VS</div>
+          <div class="sim-corner blue">
+            <label for="simBlueSelect">Mavi Köşe</label>
+            <select id="simBlueSelect" class="sim-select"></select>
+          </div>
+        </div>
+
+        <div class="sim-controls-row">
+          <select id="simRoundsSelect" class="method-select" style="padding:0.65rem 0.9rem; font-size:0.85rem;">
+            <option value="3">3 Raunt (Normal Maç)</option>
+            <option value="5" selected>5 Raunt (Kemer Maçı)</option>
+          </select>
+          <button class="btn" id="startSimBtn">Maçı Simüle Et</button>
+        </div>
+
+        <div class="sim-arena-display" id="simDisplay">
+          <div style="text-align:center; color:var(--text-muted); font-size:0.88rem; padding:1rem 0;">
+            Köşeleri seçip <strong>Maçı Simüle Et</strong> butonuna bastığınızda raunt bazlı istatistikler ve maç akışı burada görünecektir.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Grand Prix Turnuva Ağacı -->
     <section id="turnuva">
       <div class="section-header">
         <h2>Hafif Sıklet Grand Prix Turnuvası</h2>
         <button class="tab-btn" id="resetBracketBtn">Turnuvayı Sıfırla</button>
       </div>
-      <p class="section-sub">Yarı final eşleşmelerinde tur atlayacak sporculara dokunarak kendi şampiyonluk finalinizi oluşturun.</p>
+      <p class="section-sub">Yarı final eşleşmelerinde tur atlayacak sporculara dokunarak kendi şampiyonluk finalinizi oluşturun (+200 XP).</p>
 
       <div class="bracket-wrap">
         <div class="bracket-grid" id="bracketGrid"></div>
       </div>
     </section>
 
-    <!-- Sporcu Rehberi -->
+    <!-- 4. Sporcu Rehberi -->
     <section id="sporcular">
       <div class="section-header">
         <h2>Sporcu Rehberi</h2>
@@ -1313,7 +1587,7 @@
       <div class="roster-grid" id="rosterGrid"></div>
     </section>
 
-    <!-- Resmi Sıralamalar -->
+    <!-- 5. Resmi Sıralamalar -->
     <section id="siralamalar">
       <div class="section-header">
         <h2>Resmi Sıklet Sıralamaları</h2>
@@ -1329,7 +1603,57 @@
       <div class="rankings-box" id="rankingsBox"></div>
     </section>
 
-    <!-- Haberler ve Sıklet Limitleri -->
+    <!-- 6. MMA Bilgi Yarışması & Sıklet Hesaplayıcı -->
+    <section id="araclar">
+      <div class="section-header">
+        <h2>MMA Bilgi Testi &amp; Sıklet Hesaplayıcı</h2>
+      </div>
+      <p class="section-sub">Kurallar ve teknikler bilginizi test ederek ekstra XP kazanın veya boy-kilo verinizle hangi sıklette yarışacağınızı öğrenin.</p>
+
+      <div class="tools-grid">
+        <!-- MMA Quiz -->
+        <div class="tool-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span class="fc-badge gold">MMA BİLGİ YARIŞMASI</span>
+              <span id="quizCounter" style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">Soru 1 / 5</span>
+            </div>
+            <h3 id="quizQuestion" style="font-size:1.05rem; line-height:1.4;">Soru yükleniyor...</h3>
+            <div class="quiz-options" id="quizOptions"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:0.85rem;">
+            <span id="quizStatus" style="font-size:0.82rem; color:var(--text-muted);">Doğru cevap: +50 XP</span>
+            <button class="tab-btn" id="nextQuizBtn">Sonraki Soru &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Weight Class Calculator -->
+        <div class="tool-card">
+          <div>
+            <span class="fc-badge">SİKLET &amp; FİZİK ANALİZİ</span>
+            <h3 style="font-size:1.05rem; margin-top:0.5rem;">Hangi Sıklette Yarışırsın?</h3>
+            <p style="font-size:0.83rem; color:var(--text-muted); margin-top:0.2rem;">Güncel kilonuzu ve boyunuzu girerek resmi sıklet kategorinizi görün:</p>
+
+            <div class="calc-inputs">
+              <div class="calc-field">
+                <label for="userWeightInput">Kilo (kg)</label>
+                <input type="number" id="userWeightInput" value="72" min="45" max="160" />
+              </div>
+              <div class="calc-field">
+                <label for="userHeightInput">Boy (cm)</label>
+                <input type="number" id="userHeightInput" value="178" min="145" max="220" />
+              </div>
+            </div>
+
+            <div class="calc-result-box" id="calcResultBox"></div>
+          </div>
+
+          <button class="btn" style="width:100%;" id="calcBtn">Sıkletimi Hesapla</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Haberler ve Sıklet Limitleri -->
     <section id="haberler">
       <div class="section-header">
         <h2>Haberler &amp; Teknik Analizler</h2>
@@ -1358,7 +1682,7 @@
   </main>
 
   <footer>
-    <p><strong>ARENA MMA</strong> &bull; Resmi Etkinlik, Grand Prix ve Sıralama Portalı</p>
+    <p><strong>ARENA MMA</strong> &bull; Resmi Etkinlik, Sanal Kafes Simülatörü ve Sıralama Portalı</p>
     <p style="margin-top:0.35rem;">&copy; 2026 Tüm hakları saklıdır.</p>
   </footer>
 
@@ -1368,21 +1692,21 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
       Maçlar
     </a>
-    <a href="#turnuva">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-      Turnuva
+    <a href="#simulator">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      Simülatör
     </a>
     <a href="#sporcular">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
       Sporcular
     </a>
     <a href="#siralamalar">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
       Sıralama
     </a>
-    <a href="#haberler">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg>
-      Haberler
+    <a href="#araclar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Quiz
     </a>
   </nav>
 
@@ -1798,6 +2122,34 @@
       }
     };
 
+    const quizQuestions = [
+      {
+        q: "Birleşik MMA kurallarına göre standart bir kemer maçı kaç raunt üzerinden oynanır?",
+        options: ["3 Raunt x 5 Dakika", "5 Raunt x 5 Dakika", "5 Raunt x 3 Dakika", "4 Raunt x 5 Dakika"],
+        answer: 1
+      },
+      {
+        q: "Hakem puanlamasında (10-Point Must System) bir raundu açık farkla domine eden sporcuya genellikle kaç puan verilir?",
+        options: ["10 - 9", "10 - 8", "10 - 6", "9 - 7"],
+        answer: 1
+      },
+      {
+        q: "Resmi MMA tartı kurallarına göre Hafif Sıklet (Lightweight) üst sınırı kaç kilogramdır?",
+        options: ["65.8 kg", "70.3 kg", "77.1 kg", "83.9 kg"],
+        answer: 1
+      },
+      {
+        q: "Sağ ayağı önde duran ve sol elini güçlü arka el olarak kullanan dövüşçü gardına ne ad verilir?",
+        options: ["Ortadoks (Orthodox)", "Güney Pençesi (Southpaw)", "Klinç (Clinch)", "Sprawl"],
+        answer: 0
+      },
+      {
+        q: "Rakibin çift bacak dalışı (double-leg takedown) girişimini kalçayı geriye atarak durdurma savunmasına ne denir?",
+        options: ["Guard Pass", "Sprawl", "Mount", "Jab"],
+        answer: 1
+      }
+    ];
+
     const newsItems = [
       {
         cat: "Analiz",
@@ -1825,11 +2177,12 @@
       }
     ];
 
-    // State
+    // Persistent State
     let currentEventKey = "arena312";
     let currentCardTab = "main";
-    let userPicks = safeStorageGet("arena_picks_v3", {});
-    let bracketState = safeStorageGet("arena_bracket_v1", { sf1: null, sf2: null, champ: null });
+    let userPicks = safeStorageGet("arena_picks_v4", {});
+    let bracketState = safeStorageGet("arena_bracket_v2", { sf1: null, sf2: null, champ: null });
+    let bonusXP = safeStorageGet("arena_bonus_xp_v1", 0);
     let activeCountdownSeconds = eventsDB.arena312.secondsLeft;
 
     function showToast(msg) {
@@ -1839,16 +2192,29 @@
       setTimeout(() => toast.classList.remove("show"), 2800);
     }
 
+    function addBonusXP(amount) {
+      bonusXP += amount;
+      safeStorageSet("arena_bonus_xp_v1", bonusXP);
+      updateFanPoints();
+    }
+
     function updateFanPoints() {
-      let xp = 0;
+      let xp = bonusXP;
       Object.values(userPicks).forEach(p => {
         xp += p.method ? 150 : 100;
       });
       if (bracketState.champ) xp += 200;
-      document.getElementById("fanPointsPill").textContent = `Tahmin Puanı: ${xp} XP`;
+
+      document.getElementById("fanPointsPill").textContent = `${xp} XP`;
+
+      let tier = "Çaylak Seyirci";
+      if (xp >= 1000) tier = "Efsane Analist";
+      else if (xp >= 500) tier = "Baş Antrenör";
+      else if (xp >= 200) tier = "Kafes Uzmanı";
+      document.getElementById("fanRankPill").textContent = tier;
     }
 
-    // Render Event Hero & Cards
+    // 1. Render Event Hero & Cards
     function renderEvent(evKey) {
       currentEventKey = evKey;
       const ev = eventsDB[evKey];
@@ -1858,7 +2224,6 @@
       pill.className = "live-pill" + (ev.status === "completed" ? " completed" : "");
       document.getElementById("eventStatusText").textContent = ev.pill;
       document.getElementById("heroTitle").textContent = ev.title;
-
       document.getElementById("heroMeta").innerHTML = ev.meta.map(m => `<span>${m}</span>`).join("");
 
       const f1 = fightersDB[ev.headliner.f1];
@@ -1920,7 +2285,7 @@
                   ${pick.fighter === f2.id ? '✓ ' : ''}${f2.name}
                 </button>
                 <select class="method-select" aria-label="Bitiriş Yöntemi" onchange="setPickMethod('${fight.id}', this.value)">
-                  <option value="" ${!pick.method ? 'selected' : ''}>Yöntem Seç (+50 XP)</option>
+                  <option value="" ${!pick.method ? 'selected' : ''}>Yöntem (+50 XP)</option>
                   <option value="KO/TKO" ${pick.method === 'KO/TKO' ? 'selected' : ''}>Nakavt / TKO</option>
                   <option value="Pes Ettirme" ${pick.method === 'Pes Ettirme' ? 'selected' : ''}>Pes Ettirme (SUB)</option>
                   <option value="Puan Kararı" ${pick.method === 'Puan Kararı' ? 'selected' : ''}>Hakem Kararı</option>
@@ -1969,7 +2334,7 @@
     function setPick(fightId, fighterId) {
       const existing = userPicks[fightId] || {};
       userPicks[fightId] = { fighter: fighterId, method: existing.method || "" };
-      safeStorageSet("arena_picks_v3", userPicks);
+      safeStorageSet("arena_picks_v4", userPicks);
       renderFights(currentCardTab);
       updateFanPoints();
       showToast(`${fightersDB[fighterId].name} tahmin listene eklendi (+100 XP)!`);
@@ -1983,7 +2348,7 @@
         return;
       }
       userPicks[fightId].method = method;
-      safeStorageSet("arena_picks_v3", userPicks);
+      safeStorageSet("arena_picks_v4", userPicks);
       updatePickSummary();
       updateFanPoints();
       if (method) showToast(`Bitiriş yöntemi kaydedildi: ${method} (+50 XP)!`);
@@ -2003,7 +2368,163 @@
       textEl.innerHTML = `<strong>${entries.length} tahmin:</strong> ${listStr}`;
     }
 
-    // Grand Prix Bracket
+    // 2. Virtual Octagon Simulator
+    function initSimulator() {
+      const redSel = document.getElementById("simRedSelect");
+      const blueSel = document.getElementById("simBlueSelect");
+      const allFighters = Object.values(fightersDB);
+
+      allFighters.forEach(f => {
+        const opt1 = document.createElement("option");
+        opt1.value = f.id;
+        opt1.textContent = `${f.name} (${f.divisionLabel} • ${f.record})`;
+        redSel.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = f.id;
+        opt2.textContent = `${f.name} (${f.divisionLabel} • ${f.record})`;
+        blueSel.appendChild(opt2);
+      });
+
+      redSel.value = "emirhan";
+      blueSel.value = "kowalski";
+    }
+
+    let simTimer = null;
+    document.getElementById("startSimBtn").onclick = () => {
+      const idRed = document.getElementById("simRedSelect").value;
+      const idBlue = document.getElementById("simBlueSelect").value;
+      const maxRounds = Number(document.getElementById("simRoundsSelect").value);
+
+      if (idRed === idBlue) {
+        showToast("Lütfen iki farklı sporcu seçin.");
+        return;
+      }
+
+      if (simTimer) clearInterval(simTimer);
+
+      const fRed = fightersDB[idRed];
+      const fBlue = fightersDB[idBlue];
+      const btn = document.getElementById("startSimBtn");
+      btn.disabled = true;
+      btn.textContent = "Maç Devam Ediyor...";
+
+      let strikesRed = 0;
+      let strikesBlue = 0;
+      let currentRound = 1;
+      let finished = false;
+
+      const display = document.getElementById("simDisplay");
+      display.innerHTML = `
+        <div class="sim-scoreboard">
+          <div>
+            <div style="font-size:0.75rem; color:#fda4af; font-weight:800;">KIRMIZI KÖŞE</div>
+            <strong style="font-size:1.05rem;">${fRed.name}</strong>
+            <div class="sim-stat-num" id="simStrRed" style="color:var(--accent);">0 İsabetli Vuruş</div>
+          </div>
+          <div style="text-align:center;">
+            <span class="fc-badge gold" id="simRoundBadge">1. RAUNT</span>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.75rem; color:#93c5fd; font-weight:800;">MAVİ KÖŞE</div>
+            <strong style="font-size:1.05rem;">${fBlue.name}</strong>
+            <div class="sim-stat-num" id="simStrBlue" style="color:var(--blue);">0 İsabetli Vuruş</div>
+          </div>
+        </div>
+        <div class="sim-log" id="simLog"></div>
+      `;
+
+      const logEl = document.getElementById("simLog");
+      const redPower = fRed.strikingAcc + (fRed.ko * 1.4) + (fRed.cardio * 0.2);
+      const bluePower = fBlue.strikingAcc + (fBlue.ko * 1.4) + (fBlue.cardio * 0.2);
+
+      const eventsQueue = [];
+      for (let r = 1; r <= maxRounds; r++) {
+        if (finished) break;
+
+        const rStr = Math.floor((fRed.strikingAcc / 4) + Math.random() * 14);
+        const bStr = Math.floor((fBlue.strikingAcc / 4) + Math.random() * 14);
+
+        const redHighlight = rStr >= bStr
+          ? `${r}. Raunt: ${fRed.name} mesafeyi koruyarak keskin sol-sağ kombinasyonlarla üstünlük kurdu (+${rStr} isabet).`
+          : `${r}. Raunt: ${fRed.name} kafes kenarında güçlü bir takedown savunması (sprawl) gerçekleştirdi (+${rStr} isabet).`;
+
+        const blueHighlight = bStr > rStr
+          ? `${r}. Raunt: ${fBlue.name} alçak tekmeler ve kontra direktlerle raunt temposunu belirledi (+${bStr} isabet).`
+          : `${r}. Raunt: ${fBlue.name} klinç pozisyonunda diz darbeleriyle puan topladı (+${bStr} isabet).`;
+
+        eventsQueue.push({ round: r, side: "red", addRed: rStr, addBlue: 0, text: redHighlight });
+        eventsQueue.push({ round: r, side: "blue", addRed: 0, addBlue: bStr, text: blueHighlight });
+
+        // Check probabilistic finish based on fighter stats
+        const finishRoll = Math.random();
+        const finishChance = r >= 2 ? 0.24 : 0.12;
+        if (finishRoll < finishChance) {
+          finished = true;
+          const redWins = Math.random() < (redPower / (redPower + bluePower));
+          const winner = redWins ? fRed : fBlue;
+          const method = winner.ko >= winner.sub ? "Teknik Nakavt (TKO)" : "Pes Ettirme (Submission)";
+          const min = Math.floor(Math.random() * 4) + 1;
+          const sec = String(Math.floor(Math.random() * 50) + 10).padStart(2, "0");
+          eventsQueue.push({
+            round: r,
+            side: "finish",
+            addRed: 0,
+            addBlue: 0,
+            text: `RESMİ SONUÇ: ${winner.name}, ${r}. Raunt ${min}:${sec} dakikasında ${method} ile kazandı!`
+          });
+        }
+      }
+
+      if (!finished) {
+        eventsQueue.push({
+          round: maxRounds,
+          side: "decision",
+          addRed: 0,
+          addBlue: 0,
+          text: "Süre doldu! Maç hakem puan kartlarına gidiyor..."
+        });
+      }
+
+      let step = 0;
+      simTimer = setInterval(() => {
+        if (step >= eventsQueue.length) {
+          clearInterval(simTimer);
+          btn.disabled = false;
+          btn.textContent = "Yeni Simülasyon Başlat";
+
+          if (!finished) {
+            const finalRedScore = strikesRed + (fRed.tdDef * 0.3);
+            const finalBlueScore = strikesBlue + (fBlue.tdDef * 0.3);
+            const winner = finalRedScore >= finalBlueScore ? fRed : fBlue;
+            const decType = Math.abs(finalRedScore - finalBlueScore) > 10 ? "Oy Birliğiyle Puan Kararı" : "Ayrık Karar (Split Decision)";
+            const div = document.createElement("div");
+            div.className = "sim-event finish-ev";
+            div.textContent = `RESMİ SONUÇ: ${winner.name}, ${maxRounds} raunt sonunda ${decType} ile galip geldi!`;
+            logEl.prepend(div);
+          }
+
+          addBonusXP(75);
+          showToast("Maç simülasyonu tamamlandı (+75 XP)!");
+          return;
+        }
+
+        const ev = eventsQueue[step];
+        strikesRed += ev.addRed;
+        strikesBlue += ev.addBlue;
+        document.getElementById("simRoundBadge").textContent = `${ev.round}. RAUNT`;
+        document.getElementById("simStrRed").textContent = `${strikesRed} İsabetli Vuruş`;
+        document.getElementById("simStrBlue").textContent = `${strikesBlue} İsabetli Vuruş`;
+
+        const item = document.createElement("div");
+        item.className = "sim-event " + (ev.side === "red" ? "red-ev" : ev.side === "blue" ? "blue-ev" : ev.side === "finish" ? "finish-ev" : "");
+        item.textContent = ev.text;
+        logEl.prepend(item);
+        step++;
+      }, 650);
+    };
+
+    // 3. Grand Prix Bracket
     function renderBracket() {
       const sf1A = fightersDB.emirhan;
       const sf1B = fightersDB.murat;
@@ -2075,12 +2596,12 @@
         bracketState.champ = fighterId;
         showToast(`${fightersDB[fighterId].name} Grand Prix şampiyonun oldu (+200 XP)!`);
       }
-      safeStorageSet("arena_bracket_v1", bracketState);
+      safeStorageSet("arena_bracket_v2", bracketState);
       renderBracket();
       updateFanPoints();
     }
 
-    // Compare Modal (Tale of the Tape)
+    // 4. Compare & Fighter Profile Modals
     function openCompareModal(id1, id2, weightTitle) {
       const f1 = fightersDB[id1];
       const f2 = fightersDB[id2];
@@ -2120,7 +2641,6 @@
       document.getElementById("modalBackdrop").classList.add("open");
     }
 
-    // Fighter Profile Modal
     function openFighterModal(id) {
       const f = fightersDB[id];
       if (!f) return;
@@ -2159,7 +2679,7 @@
       document.getElementById("modalBackdrop").classList.add("open");
     }
 
-    // Roster
+    // 5. Roster & Rankings
     let rosterFilter = "all";
     function renderRoster() {
       const query = document.getElementById("fighterSearch").value.trim().toLowerCase();
@@ -2204,7 +2724,6 @@
       });
     }
 
-    // Rankings
     function renderRankings(key) {
       const data = rankingsData[key];
       const box = document.getElementById("rankingsBox");
@@ -2234,7 +2753,86 @@
       box.innerHTML = html;
     }
 
-    // News
+    // 6. MMA Quiz & Weight Class Calculator
+    let quizIndex = 0;
+    let quizAnswered = false;
+
+    function renderQuiz() {
+      quizAnswered = false;
+      const item = quizQuestions[quizIndex];
+      document.getElementById("quizCounter").textContent = `Soru ${quizIndex + 1} / ${quizQuestions.length}`;
+      document.getElementById("quizQuestion").textContent = item.q;
+      document.getElementById("quizStatus").textContent = "Doğru cevap: +50 XP";
+
+      const optsEl = document.getElementById("quizOptions");
+      optsEl.innerHTML = "";
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-opt-btn";
+        btn.textContent = optText;
+        btn.onclick = () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+          const allBtns = optsEl.querySelectorAll("button");
+          allBtns.forEach(b => b.disabled = true);
+
+          if (idx === item.answer) {
+            btn.classList.add("correct");
+            document.getElementById("quizStatus").textContent = "Tebrikler! +50 XP kazandınız.";
+            addBonusXP(50);
+            showToast("Doğru cevap! +50 XP eklendi.");
+          } else {
+            btn.classList.add("wrong");
+            allBtns[item.answer].classList.add("correct");
+            document.getElementById("quizStatus").textContent = "Yanlış cevap, doğrusu işaretlendi.";
+          }
+        };
+        optsEl.appendChild(btn);
+      });
+    }
+
+    document.getElementById("nextQuizBtn").onclick = () => {
+      quizIndex = (quizIndex + 1) % quizQuestions.length;
+      renderQuiz();
+    };
+
+    function calculateDivision() {
+      const w = parseFloat(document.getElementById("userWeightInput").value);
+      const h = parseFloat(document.getElementById("userHeightInput").value);
+      const resBox = document.getElementById("calcResultBox");
+
+      if (isNaN(w) || isNaN(h) || w < 40 || w > 180) {
+        resBox.innerHTML = `<span style="color:#fda4af; font-size:0.85rem;">Lütfen geçerli bir kilo (40-180 kg) ve boy değeri girin.</span>`;
+        return;
+      }
+
+      let divName = "Ağır Sıklet (Heavyweight)";
+      let limit = "120.2 kg";
+      let champRef = "Viktor Morozov (193 cm)";
+
+      if (w <= 56.7) { divName = "Sinek Sıklet (Flyweight)"; limit = "56.7 kg"; champRef = "Hafif sıklet altı kategori"; }
+      else if (w <= 61.2) { divName = "Horoz Sıklet (Bantamweight)"; limit = "61.2 kg"; champRef = "Hızlı ayak oyunu kategorisi"; }
+      else if (w <= 65.8) { divName = "Tüy Sıklet (Featherweight)"; limit = "65.8 kg"; champRef = "Giorgi Kvaratskhelia (172 cm)"; }
+      else if (w <= 70.3) { divName = "Hafif Sıklet (Lightweight)"; limit = "70.3 kg"; champRef = "Emirhan Kaya (178 cm)"; }
+      else if (w <= 77.1) { divName = "Velter Sıklet (Welterweight)"; limit = "77.1 kg"; champRef = "Kenji Sato (180 cm)"; }
+      else if (w <= 83.9) { divName = "Orta Sıklet (Middleweight)"; limit = "83.9 kg"; champRef = "Carlos Mendes (185 cm)"; }
+      else if (w <= 93.0) { divName = "Hafif Ağır Sıklet (Light Heavyweight)"; limit = "93.0 kg"; champRef = "Güç ve atletizm kategorisi"; }
+
+      const styleTip = h >= 182
+        ? "Uzun boy avantajı: Mesafe kontrolü (Jab & Ön Tekme)"
+        : "Kompakt merkez: Yakın mesafe baskısı & Güreş";
+
+      resBox.innerHTML = `
+        <div style="font-size:0.75rem; color:var(--gold); font-weight:800;">RESMİ SİKLET KATEGORİN</div>
+        <strong style="font-size:1.08rem; display:block; margin:0.15rem 0;">${divName}</strong>
+        <div style="font-size:0.8rem; color:var(--text-muted);">Üst Sınır: ${limit} &bull; Referans: ${champRef}</div>
+        <div style="font-size:0.78rem; color:#6ee7b7; margin-top:0.35rem; font-weight:600;">Önerilen Stil: ${styleTip}</div>
+      `;
+    }
+
+    document.getElementById("calcBtn").onclick = calculateDivision;
+
+    // 7. News
     function renderNews(cat) {
       const grid = document.getElementById("newsGrid");
       grid.innerHTML = "";
@@ -2266,7 +2864,7 @@
       });
     }
 
-    // 10-Point Must Scorecard Simulator
+    // 10-Point Must Scorecard
     document.getElementById("scorecardBtn").onclick = () => {
       document.getElementById("modalContent").innerHTML = `
         <span class="fc-badge gold">CANLI HAKEM KARTI (10-POINT MUST)</span>
@@ -2421,7 +3019,7 @@
 
     document.getElementById("clearPicksBtn").onclick = () => {
       userPicks = {};
-      safeStorageSet("arena_picks_v3", userPicks);
+      safeStorageSet("arena_picks_v4", userPicks);
       renderFights(currentCardTab);
       updateFanPoints();
       showToast("Tahmin seçimleri sıfırlandı.");
@@ -2429,7 +3027,7 @@
 
     document.getElementById("resetBracketBtn").onclick = () => {
       bracketState = { sf1: null, sf2: null, champ: null };
-      safeStorageSet("arena_bracket_v1", bracketState);
+      safeStorageSet("arena_bracket_v2", bracketState);
       renderBracket();
       updateFanPoints();
       showToast("Turnuva ağacı sıfırlandı.");
@@ -2451,9 +3049,12 @@
 
     // Init
     renderEvent("arena312");
+    initSimulator();
     renderBracket();
     renderRoster();
     renderRankings("p4p");
+    renderQuiz();
+    calculateDivision();
     renderNews("Tümü");
     updateFanPoints();
   </script>

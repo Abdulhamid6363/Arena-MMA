@@ -1,1404 +1,2461 @@
 <!DOCTYPE html>
-<html lang="tr" class="dark scroll-smooth">
+<html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARENA MMA | Profesyonel Karma Dövüş Sanatları Portalı</title>
-    
-    <!-- Google Fonts: Inter & Oswald -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome İkonlar -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Tailwind Özel Yapılandırması -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Oswald', 'sans-serif'],
-                    },
-                    colors: {
-                        arena: {
-                            bg: '#0b0d10',
-                            card: '#13161c',
-                            cardHover: '#1a1e26',
-                            border: '#232833',
-                            red: '#e11d48',
-                            redDark: '#be123c',
-                            gold: '#f59e0b',
-                            goldLight: '#fbbf24'
-                        }
-                    },
-                    backgroundImage: {
-                        'hero-pattern': "radial-gradient(circle at 70% 30%, rgba(225, 29, 72, 0.18) 0%, rgba(11, 13, 16, 0.95) 60%), linear-gradient(to bottom, rgba(11, 13, 16, 0.4), #0b0d10)",
-                        'octagon-grid': "radial-gradient(#232833 1px, transparent 1px)"
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARENA MMA | Resmi Şampiyonluk, Turnuva ve Sporcu Portalı</title>
+  <style>
+    :root {
+      --bg-main: #07090e;
+      --bg-surface: #0e121b;
+      --bg-card: #141926;
+      --bg-card-hover: #1b2234;
+      --accent: #e11d48;
+      --accent-dark: #9f1239;
+      --accent-glow: rgba(225, 29, 72, 0.35);
+      --gold: #f59e0b;
+      --gold-light: #fcd34d;
+      --gold-glow: rgba(245, 158, 11, 0.22);
+      --blue: #3b82f6;
+      --green: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #232c40;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 4.5rem;
+    }
+
+    @media (min-width: 769px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 70;
+      background: rgba(7, 9, 14, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .logo-octagon {
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      border-radius: 7px;
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .desktop-nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.35rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .desktop-nav a {
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .desktop-nav a:hover {
+      color: var(--text-main);
+    }
+
+    .header-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    @media (max-width: 768px) {
+      .desktop-nav {
+        display: none;
+      }
+    }
+
+    /* Mobile Bottom Navigation */
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 80;
+        background: rgba(14, 18, 27, 0.96);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        padding: 0.45rem 0.25rem;
+      }
+
+      .mobile-bottom-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.2rem;
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        padding: 0.25rem;
+      }
+
+      .mobile-bottom-nav a:hover,
+      .mobile-bottom-nav a:active {
+        color: var(--accent);
+      }
+    }
+
+    /* Hero Broadcast Banner */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(225, 29, 72, 0.24), transparent 48%),
+        radial-gradient(circle at 18% 82%, rgba(245, 158, 11, 0.14), transparent 46%),
+        linear-gradient(180deg, #111726 0%, #07090e 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.75rem 1.25rem 3.25rem;
+    }
+
+    .hero-inner {
+      max-width: 1050px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .event-switcher {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 0.3rem;
+      border-radius: 10px;
+      gap: 0.3rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .ev-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.45rem 0.9rem;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .ev-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(225, 29, 72, 0.15);
+      color: #fda4af;
+      border: 1px solid rgba(225, 29, 72, 0.45);
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 0.9rem;
+    }
+
+    .live-pill.completed {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.8s infinite;
+    }
+
+    .live-pill.completed .pulse-dot {
+      background: var(--green);
+      animation: none;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(225, 29, 72, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4.5vw, 3.25rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .hero-meta span {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+    }
+
+    /* Main Event Headliner Showcase */
+    .headliner-box {
+      max-width: 780px;
+      margin: 0 auto 1.75rem;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(20, 25, 38, 0.92) 50%, rgba(225, 29, 72, 0.12));
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hl-fighter {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hl-name {
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .hl-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hl-center {
+      text-align: center;
+    }
+
+    .belt-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--gold-glow);
+      color: var(--gold-light);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .time-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.75rem 1rem;
+      min-width: 72px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-box small {
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.8rem 1.45rem;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    .btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--gold);
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.75rem 1.25rem 4rem;
+      display: grid;
+      gap: 4.25rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 0.9rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.9rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.48rem 0.9rem;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.82rem;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      border-color: #3a4663;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Avatar Crest */
+    .avatar-crest {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: #fff;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Fight Cards */
+    .fight-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .fight-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .fight-card.title-fight {
+      border-color: rgba(245, 158, 11, 0.48);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), var(--bg-card) 45%);
+    }
+
+    .fight-card:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+
+    .fight-top {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+    }
+
+    .fighter-row-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-align: left;
+    }
+
+    .fighter-row-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.85rem;
+      text-align: right;
+    }
+
+    .fighter-rank-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--gold);
+      display: block;
+    }
+
+    .fighter-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .fighter-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .vs-center {
+      text-align: center;
+      min-width: 125px;
+    }
+
+    .vs-center strong {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .weight-pill {
+      display: inline-block;
+      margin-top: 0.2rem;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+    }
+
+    .result-banner {
+      margin-top: 0.65rem;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .fight-actions-bar {
+      margin-top: 0.95rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .pick-controls {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pick-btn {
+      background: var(--bg-main);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.38rem 0.72rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pick-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .pick-btn.picked {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--green);
+      color: #6ee7b7;
+    }
+
+    .method-select {
+      background: var(--bg-main);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.36rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .compare-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fda4af;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .compare-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Pick'em Dashboard */
+    .pickem-dashboard {
+      margin-top: 1.35rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .pickem-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Interactive Grand Prix Bracket */
+    .bracket-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      overflow-x: auto;
+    }
+
+    .bracket-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(230px, 1fr));
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .bracket-col h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      margin-bottom: 0.85rem;
+      text-align: center;
+    }
+
+    .b-match {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .b-match:last-child {
+      margin-bottom: 0;
+    }
+
+    .b-slot {
+      padding: 0.7rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    .b-slot:last-child {
+      border-bottom: none;
+    }
+
+    .b-slot:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .b-slot.winner {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    .b-champ-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), var(--bg-card));
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 12px;
+      padding: 1.35rem 1rem;
+      text-align: center;
+    }
+
+    /* Fighter Roster */
+    .roster-controls {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.65rem 1rem;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .fighter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .fighter-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .fighter-card.champ-card {
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .fc-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .fc-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      background: var(--bg-main);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      display: inline-block;
+    }
+
+    .fc-badge.gold {
+      background: var(--gold-glow);
+      color: var(--gold-light);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .fc-stats-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+      background: var(--bg-main);
+      padding: 0.55rem;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 0.78rem;
+    }
+
+    .fc-stats-mini strong {
+      display: block;
+      color: var(--text-main);
+      font-size: 0.88rem;
+    }
+
+    .fc-stats-mini span {
+      color: var(--text-muted);
+      font-size: 0.68rem;
+    }
+
+    /* Rankings */
+    .rankings-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .champ-banner {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), rgba(20, 25, 38, 0.4));
+      padding: 1.2rem 1.4rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+    }
+
+    .champ-label {
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .rank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 1.4rem;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .rank-row:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .rank-row:last-child {
+      border-bottom: none;
+    }
+
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .rank-num {
+      font-weight: 900;
+      color: var(--accent);
+      min-width: 28px;
+    }
+
+    .trend-up { color: var(--green); font-size: 0.78rem; font-weight: 700; }
+    .trend-down { color: #f87171; font-size: 0.78rem; font-weight: 700; }
+    .trend-same { color: var(--text-muted); font-size: 0.78rem; }
+
+    /* News & Weight Guide */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .news-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .news-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .news-cat {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.45rem;
+    }
+
+    .news-card h3 {
+      font-size: 1.06rem;
+      margin-bottom: 0.55rem;
+      line-height: 1.35;
+    }
+
+    .news-card p {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      margin-bottom: 1rem;
+    }
+
+    .news-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.7rem;
+    }
+
+    .divisions-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+    }
+
+    .div-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .div-card strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .div-card span {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 620px;
+      width: 100%;
+      padding: 1.75rem;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 0.9rem;
+      right: 1rem;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-modal:hover {
+      color: var(--text-main);
+      border-color: var(--accent);
+    }
+
+    .stat-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    .stat-table td {
+      padding: 0.6rem 0.35rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .stat-table td:nth-child(2) {
+      text-align: center;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .stat-table td:last-child {
+      text-align: right;
+    }
+
+    .skill-bar-row {
+      margin-top: 0.85rem;
+    }
+
+    .skill-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .dual-bar {
+      height: 8px;
+      background: var(--bg-main);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+
+    .dual-left { background: var(--accent); }
+    .dual-right { background: var(--blue); }
+
+    .form-badges {
+      display: flex;
+      gap: 0.3rem;
+      margin-top: 0.4rem;
+    }
+
+    .f-win {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    .f-loss {
+      background: rgba(225, 29, 72, 0.2);
+      color: #fda4af;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    .score-round-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0.75rem;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 0.5rem;
+      gap: 0.5rem;
+    }
+
+    .score-round-row select {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .ticket-option {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      margin-top: 0.7rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 4.75rem;
+      right: 1rem;
+      left: 1rem;
+      max-width: 390px;
+      margin-left: auto;
+      background: var(--green);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.85rem 1.2rem;
+      border-radius: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 200;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (min-width: 769px) {
+      .toast {
+        bottom: 1.5rem;
+      }
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      text-align: center;
+      padding: 2.25rem 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 680px) {
+      .headliner-box {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+      .fight-top {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .fighter-row-left,
+      .fighter-row-right {
+        justify-content: center;
+        text-align: center;
+      }
+      .fight-actions-bar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .pick-controls {
+        justify-content: center;
+      }
+    }
+  </style>
 </head>
-<body class="bg-arena-bg text-gray-100 font-sans antialiased selection:bg-arena-red selection:text-white overflow-x-hidden">
+<body>
 
-    <!-- Bildirim Toast Kutusu (Alert yerine kullanılır) -->
-    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-octagon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5">
+            <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon>
+          </svg>
+        </span>
+        ARENA <span>MMA</span>
+      </a>
 
-    <!-- 1. ÜST MENÜ (NAVBAR) -->
-    <header class="sticky top-0 z-40 bg-arena-bg/90 backdrop-blur-md border-b border-arena-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Logo -->
-                <a href="#" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-arena-red to-arena-redDark flex items-center justify-center shadow-lg shadow-arena-red/25 group-hover:scale-105 transition-transform">
-                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                            <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon>
-                            <line x1="12" y1="7" x2="12" y2="17"></line>
-                            <line x1="7" y1="12" x2="17" y2="12"></line>
-                        </svg>
-                    </div>
-                    <div>
-                        <span class="font-display text-2xl font-bold tracking-wider text-white">ARENA <span class="text-arena-red">MMA</span></span>
-                        <span class="block text-[10px] tracking-[0.25em] text-arena-gold uppercase font-semibold -mt-1">Championship</span>
-                    </div>
-                </a>
+      <nav class="desktop-nav">
+        <ul>
+          <li><a href="#etkinlik">Maç Kartı</a></li>
+          <li><a href="#turnuva">Grand Prix</a></li>
+          <li><a href="#sporcular">Sporcular</a></li>
+          <li><a href="#siralamalar">Sıralamalar</a></li>
+          <li><a href="#haberler">Haberler</a></li>
+        </ul>
+      </nav>
 
-                <!-- Masaüstü Menü Bağlantıları -->
-                <nav class="hidden md:flex items-center space-x-8">
-                    <a href="#etkinlik" class="text-sm font-medium text-gray-300 hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-arena-red hover:after:w-full after:transition-all">Yaklaşan Etkinlik</a>
-                    <a href="#mac-karti" class="text-sm font-medium text-gray-300 hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-arena-red hover:after:w-full after:transition-all">Maç Kartı</a>
-                    <a href="#siralamalar" class="text-sm font-medium text-gray-300 hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-arena-red hover:after:w-full after:transition-all">Sıralamalar</a>
-                    <a href="#haberler" class="text-sm font-medium text-gray-300 hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-arena-red hover:after:w-full after:transition-all">Haberler</a>
-                </nav>
-
-                <!-- Sağ Aksiyon & Mobil Menü Butonu -->
-                <div class="flex items-center gap-3">
-                    <a href="#anket" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-arena-card hover:bg-arena-cardHover border border-arena-border text-xs font-semibold text-arena-gold transition-all">
-                        <span class="w-2 h-2 rounded-full bg-arena-red animate-ping"></span>
-                        CANLI ANKET
-                    </a>
-                    <button id="mobileMenuBtn" aria-label="Menüyü Aç/Kapat" class="md:hidden p-2.5 rounded-lg bg-arena-card border border-arena-border text-gray-300 hover:text-white focus:outline-none">
-                        <i class="fas fa-bars text-lg" id="mobileMenuIcon"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Mobil Açılır Menü -->
-        <div id="mobileMenu" class="hidden md:hidden bg-arena-card border-b border-arena-border px-4 pt-2 pb-5 space-y-2">
-            <a href="#etkinlik" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-arena-bg hover:text-arena-red transition-colors">Yaklaşan Etkinlik</a>
-            <a href="#mac-karti" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-arena-bg hover:text-arena-red transition-colors">Maç Kartı</a>
-            <a href="#siralamalar" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-arena-bg hover:text-arena-red transition-colors">Sıralamalar</a>
-            <a href="#haberler" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-arena-bg hover:text-arena-red transition-colors">Haberler</a>
-            <a href="#anket" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-arena-gold bg-arena-bg/60">Canlı Taraftar Anketi</a>
-        </div>
-    </header>
-
-    <!-- 2. HERO BÖLÜMÜ (YAKLAŞAN ETKİNLİK & GERİ SAYIM) -->
-    <section id="etkinlik" class="relative bg-hero-pattern border-b border-arena-border overflow-hidden">
-        <!-- Dekoratif Arka Plan Izgarası -->
-        <div class="absolute inset-0 bg-octagon-grid [background-size:24px_24px] opacity-30 pointer-events-none"></div>
-        
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-24 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                
-                <!-- Sol Kolon: Etkinlik Detayları ve Sayaç -->
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-arena-red/15 border border-arena-red/40 text-arena-red text-xs font-bold uppercase tracking-wider">
-                        <i class="fas fa-trophy text-arena-gold"></i>
-                        <span>Dünya Orta Sıklet Unvan Maçı</span>
-                    </div>
-
-                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white leading-[1.1]">
-                        ARENA 312: <br>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-arena-gold">İSTANBUL ŞAMPİYONLUK GECESİ</span>
-                    </h1>
-
-                    <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        Yılın en büyük karma dövüş sanatları organizasyonu İstanbul'da nefesleri kesecek! Orta sıklet dünya şampiyonu <strong class="text-white">Kaan "Demir Yumruk" Yılmaz</strong>, yenilgisiz meydan okuyucu <strong class="text-white">Viktor "Kuzey Kurdu" Volkov</strong> karşısında altın kemerini korumak için kafese çıkıyor.
-                    </p>
-
-                    <!-- Konum & Tarih Rozetleri -->
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-sm text-gray-300">
-                        <div class="flex items-center gap-2 bg-arena-card/80 px-3.5 py-2 rounded-lg border border-arena-border">
-                            <i class="far fa-calendar-alt text-arena-red"></i>
-                            <span id="eventDateDisplay">Cumartesi, 22:00 (TSİ)</span>
-                        </div>
-                        <div class="flex items-center gap-2 bg-arena-card/80 px-3.5 py-2 rounded-lg border border-arena-border">
-                            <i class="fas fa-map-marker-alt text-arena-gold"></i>
-                            <span>Sinan Erdem Spor Salonu, İstanbul</span>
-                        </div>
-                    </div>
-
-                    <!-- Canlı Geri Sayım Sayacı -->
-                    <div class="pt-2">
-                        <p class="text-xs uppercase tracking-widest text-gray-400 mb-3 font-semibold">Ana Kart Başlangıcına Kalan Süre</p>
-                        <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto lg:mx-0">
-                            <div class="bg-arena-card border border-arena-border rounded-xl p-3 sm:p-4 text-center shadow-inner">
-                                <span id="cd-days" class="font-display text-2xl sm:text-4xl font-bold text-white block">00</span>
-                                <span class="text-[11px] sm:text-xs uppercase tracking-wider text-gray-400">Gün</span>
-                            </div>
-                            <div class="bg-arena-card border border-arena-border rounded-xl p-3 sm:p-4 text-center shadow-inner">
-                                <span id="cd-hours" class="font-display text-2xl sm:text-4xl font-bold text-white block">00</span>
-                                <span class="text-[11px] sm:text-xs uppercase tracking-wider text-gray-400">Saat</span>
-                            </div>
-                            <div class="bg-arena-card border border-arena-border rounded-xl p-3 sm:p-4 text-center shadow-inner">
-                                <span id="cd-minutes" class="font-display text-2xl sm:text-4xl font-bold text-arena-gold block">00</span>
-                                <span class="text-[11px] sm:text-xs uppercase tracking-wider text-gray-400">Dakika</span>
-                            </div>
-                            <div class="bg-arena-card border border-arena-red/40 rounded-xl p-3 sm:p-4 text-center shadow-inner">
-                                <span id="cd-seconds" class="font-display text-2xl sm:text-4xl font-bold text-arena-red block">00</span>
-                                <span class="text-[11px] sm:text-xs uppercase tracking-wider text-gray-400">Saniye</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Eylem Butonları -->
-                    <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-4">
-                        <button id="reminderBtn" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-arena-red to-arena-redDark hover:from-rose-500 hover:to-arena-red text-white font-bold text-sm tracking-wide shadow-lg shadow-arena-red/30 transition-all flex items-center gap-2.5 active:scale-95">
-                            <i class="fas fa-bell" id="reminderIcon"></i>
-                            <span id="reminderText">Hatırlatıcı Oluştur</span>
-                        </button>
-                        <a href="#mac-karti" class="px-6 py-3.5 rounded-xl bg-arena-card hover:bg-arena-cardHover border border-arena-border text-white font-semibold text-sm tracking-wide transition-all flex items-center gap-2">
-                            <span>Tüm Maç Kartını İncele</span>
-                            <i class="fas fa-arrow-down text-xs text-arena-gold"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Sağ Kolon: Ana Müsabaka Karşılaştırma Kartı (Headliner) -->
-                <div class="lg:col-span-5">
-                    <div class="relative rounded-2xl bg-gradient-to-b from-arena-card to-[#0e1116] border border-arena-border p-6 sm:p-8 shadow-2xl">
-                        <!-- Altın Kemer Rozeti -->
-                        <div class="flex items-center justify-between border-b border-arena-border pb-4 mb-6">
-                            <span class="text-xs font-bold uppercase tracking-widest text-arena-gold flex items-center gap-1.5">
-                                <i class="fas fa-crown"></i> ORTA SIKLET (83.9 KG)
-                            </span>
-                            <span class="text-xs font-semibold px-2.5 py-1 rounded bg-arena-bg text-gray-300 border border-arena-border">5 RAUNT</span>
-                        </div>
-
-                        <!-- Sporcular VS -->
-                        <div class="grid grid-cols-11 items-center gap-2 text-center">
-                            <!-- Şampiyon -->
-                            <div class="col-span-5 space-y-2">
-                                <div class="relative w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-2xl bg-gradient-to-br from-arena-gold/30 to-arena-card border-2 border-arena-gold flex items-center justify-center overflow-hidden shadow-lg shadow-arena-gold/15">
-                                    <span class="font-display text-3xl font-bold text-arena-gold">KY</span>
-                                    <span class="absolute bottom-0 inset-x-0 bg-arena-gold text-black text-[9px] font-extrabold uppercase py-0.5">ŞAMPİYON</span>
-                                </div>
-                                <h3 class="font-display text-lg sm:text-xl font-bold text-white uppercase leading-tight">Kaan Yılmaz</h3>
-                                <p class="text-xs text-gray-400">🇹🇷 Türkiye</p>
-                                <span class="inline-block text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-arena-bg text-arena-gold border border-arena-gold/30">24-2-0</span>
-                            </div>
-
-                            <!-- VS İşareti -->
-                            <div class="col-span-1 flex flex-col items-center justify-center">
-                                <span class="font-display text-2xl sm:text-3xl font-black italic text-arena-red">VS</span>
-                            </div>
-
-                            <!-- Meydan Okuyucu -->
-                            <div class="col-span-5 space-y-2">
-                                <div class="relative w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-2xl bg-gradient-to-br from-arena-red/30 to-arena-card border-2 border-arena-red flex items-center justify-center overflow-hidden shadow-lg shadow-arena-red/15">
-                                    <span class="font-display text-3xl font-bold text-white">VV</span>
-                                    <span class="absolute bottom-0 inset-x-0 bg-arena-red text-white text-[9px] font-extrabold uppercase py-0.5">#1 ADAY</span>
-                                </div>
-                                <h3 class="font-display text-lg sm:text-xl font-bold text-white uppercase leading-tight">Viktor Volkov</h3>
-                                <p class="text-xs text-gray-400">🇷🇸 Sırbistan</p>
-                                <span class="inline-block text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-arena-bg text-gray-200 border border-arena-border">19-0-0</span>
-                            </div>
-                        </div>
-
-                        <!-- Hızlı İstatistik Kıyaslaması -->
-                        <div class="mt-6 pt-5 border-t border-arena-border space-y-3 text-xs">
-                            <div class="flex justify-between items-center text-gray-300">
-                                <span class="font-bold text-white">185 cm</span>
-                                <span class="text-gray-500 uppercase tracking-wider text-[11px]">Boy</span>
-                                <span class="font-bold text-white">188 cm</span>
-                            </div>
-                            <div class="flex justify-between items-center text-gray-300">
-                                <span class="font-bold text-white">191 cm</span>
-                                <span class="text-gray-500 uppercase tracking-wider text-[11px]">Uzanma Mesafesi</span>
-                                <span class="font-bold text-white">194 cm</span>
-                            </div>
-                            <div class="flex justify-between items-center text-gray-300">
-                                <span class="font-bold text-arena-gold">%75 Bitiriş</span>
-                                <span class="text-gray-500 uppercase tracking-wider text-[11px]">Bitiriş Oranı</span>
-                                <span class="font-bold text-arena-red">%84 Bitiriş</span>
-                            </div>
-                        </div>
-
-                        <button onclick="openBoutModal('main-1')" class="mt-6 w-full py-2.5 rounded-xl bg-arena-bg hover:bg-arena-cardHover border border-arena-border text-xs font-bold uppercase tracking-wider text-gray-200 hover:text-arena-gold transition-colors">
-                            Detaylı İstatistikleri Karşılaştır <i class="fas fa-chart-bar ml-1.5"></i>
-                        </button>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- 3. ETKİLEŞİMLİ MAÇ KARTI (FIGHT CARD) & 5. CANLI TARAFTAR TAHMİN ANKETİ -->
-    <section id="mac-karti" class="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
-            <!-- Sol 8 Kolon: Etkileşimli Maç Kartı -->
-            <div class="lg:col-span-8 space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-arena-border pb-4">
-                    <div>
-                        <span class="text-arena-red font-bold text-xs uppercase tracking-widest">ARENA 312 MÜSABAKA PROGRAMI</span>
-                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white uppercase mt-1">Resmi Maç Kartı</h2>
-                    </div>
-
-                    <!-- Sekme Değiştirici (Ana Kart / Ön Elemeler) -->
-                    <div class="inline-flex p-1 rounded-xl bg-arena-card border border-arena-border self-start sm:self-auto">
-                        <button id="tab-main" onclick="switchFightTab('main')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-arena-red text-white shadow">
-                            Ana Kart (Main Card)
-                        </button>
-                        <button id="tab-prelims" onclick="switchFightTab('prelims')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-gray-400 hover:text-white">
-                            Ön Elemeler (Prelims)
-                        </button>
-                    </div>
-                </div>
-
-                <p class="text-xs text-gray-400 flex items-center gap-2">
-                    <i class="fas fa-info-circle text-arena-gold"></i>
-                    <span>Detaylı fiziksel ölçümleri ve galibiyet dağılımını görüntülemek için herhangi bir eşleşmeye tıklayın.</span>
-                </p>
-
-                <!-- Eşleşmelerin Dinamik Listeleneceği Alan -->
-                <div id="fightCardContainer" class="space-y-4">
-                    <!-- JS ile doldurulacak -->
-                </div>
-            </div>
-
-            <!-- Sağ 4 Kolon: Canlı Taraftar Tahmin Anketi -->
-            <div id="anket" class="lg:col-span-4 lg:sticky lg:top-24">
-                <div class="rounded-2xl bg-arena-card border border-arena-border p-6 shadow-xl relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-arena-red/10 rounded-full blur-2xl pointer-events-none"></div>
-                    
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-arena-gold">
-                            <span class="w-2 h-2 rounded-full bg-arena-red animate-pulse"></span>
-                            Canlı Taraftar Anketi
-                        </span>
-                        <span id="totalVotesBadge" class="text-xs text-gray-400 font-mono">14.820 Oy</span>
-                    </div>
-
-                    <h3 class="font-display text-2xl font-bold text-white uppercase leading-snug">
-                        Ana Maçı Kim Kazanır?
-                    </h3>
-                    <p class="text-xs text-gray-400 mt-1 mb-6">
-                        Orta Sıklet Unvan Maçı için tahminini yap, küresel MMA topluluğunun anlık oranlarını gör.
-                    </p>
-
-                    <!-- Oy Verme Seçenekleri -->
-                    <div id="pollOptions" class="space-y-3">
-                        <!-- Seçenek 1: Kaan Yılmaz -->
-                        <button onclick="castVote('fighterA')" id="btnVoteA" class="w-full text-left p-4 rounded-xl bg-arena-bg hover:bg-arena-cardHover border border-arena-border hover:border-arena-gold transition-all group">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <span class="text-[11px] font-bold text-arena-gold uppercase block">Şampiyon • 🇹🇷 Türkiye</span>
-                                    <span class="font-display text-lg font-bold text-white group-hover:text-arena-gold transition-colors">Kaan "Demir Yumruk" Yılmaz</span>
-                                </div>
-                                <i class="fas fa-chevron-right text-gray-500 group-hover:text-arena-gold group-hover:translate-x-1 transition-all"></i>
-                            </div>
-                        </button>
-
-                        <!-- Seçenek 2: Viktor Volkov -->
-                        <button onclick="castVote('fighterB')" id="btnVoteB" class="w-full text-left p-4 rounded-xl bg-arena-bg hover:bg-arena-cardHover border border-arena-border hover:border-arena-red transition-all group">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <span class="text-[11px] font-bold text-arena-red uppercase block">#1 Aday • 🇷🇸 Sırbistan</span>
-                                    <span class="font-display text-lg font-bold text-white group-hover:text-arena-red transition-colors">Viktor "Kuzey Kurdu" Volkov</span>
-                                </div>
-                                <i class="fas fa-chevron-right text-gray-500 group-hover:text-arena-red group-hover:translate-x-1 transition-all"></i>
-                            </div>
-                        </button>
-                    </div>
-
-                    <!-- Anlık Sonuç Çubukları (Oy verildikten sonra görünür) -->
-                    <div id="pollResults" class="hidden space-y-4">
-                        <!-- Sonuç A -->
-                        <div class="p-3.5 rounded-xl bg-arena-bg border border-arena-gold/40">
-                            <div class="flex justify-between items-center text-sm font-bold mb-1.5">
-                                <span class="text-white flex items-center gap-1.5">
-                                    Kaan Yılmaz <span id="userPickA" class="hidden text-[10px] bg-arena-gold text-black px-1.5 py-0.5 rounded font-extrabold">SENİN SEÇİMİN</span>
-                                </span>
-                                <span id="percentA" class="text-arena-gold font-mono text-base">%58</span>
-                            </div>
-                            <div class="w-full h-2.5 bg-arena-card rounded-full overflow-hidden">
-                                <div id="barA" class="h-full bg-gradient-to-r from-arena-gold to-amber-300 rounded-full transition-all duration-700" style="width: 58%"></div>
-                            </div>
-                            <p id="votesCountA" class="text-[11px] text-gray-400 mt-1.5">8.596 oy</p>
-                        </div>
-
-                        <!-- Sonuç B -->
-                        <div class="p-3.5 rounded-xl bg-arena-bg border border-arena-red/40">
-                            <div class="flex justify-between items-center text-sm font-bold mb-1.5">
-                                <span class="text-white flex items-center gap-1.5">
-                                    Viktor Volkov <span id="userPickB" class="hidden text-[10px] bg-arena-red text-white px-1.5 py-0.5 rounded font-extrabold">SENİN SEÇİMİN</span>
-                                </span>
-                                <span id="percentB" class="text-arena-red font-mono text-base">%42</span>
-                            </div>
-                            <div class="w-full h-2.5 bg-arena-card rounded-full overflow-hidden">
-                                <div id="barB" class="h-full bg-gradient-to-r from-arena-red to-rose-400 rounded-full transition-all duration-700" style="width: 42%"></div>
-                            </div>
-                            <p id="votesCountB" class="text-[11px] text-gray-400 mt-1.5">6.224 oy</p>
-                        </div>
-
-                        <div class="pt-2 flex items-center justify-between text-xs text-gray-400">
-                            <span><i class="fas fa-check-circle text-emerald-400 mr-1"></i> Oyunuz kaydedildi</span>
-                            <button onclick="resetVote()" class="text-gray-400 hover:text-white underline">Oyu Değiştir</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- 4. SIKLET SIRALAMALARI (RANKINGS) -->
-    <section id="siralamalar" class="py-16 bg-arena-card/40 border-y border-arena-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-                <div>
-                    <span class="text-arena-gold font-bold text-xs uppercase tracking-widest">RESMİ DÜNYA KLASMANI</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white uppercase mt-1">Sıklet Sıralamaları</h2>
-                </div>
-
-                <!-- Sıklet Filtre Sekmeleri -->
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="renderRankings('heavyweight')" id="rank-tab-heavyweight" class="rank-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-arena-red text-white transition-all">
-                        Ağır Sıklet (120.2 kg)
-                    </button>
-                    <button onclick="renderRankings('middleweight')" id="rank-tab-middleweight" class="rank-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-arena-card text-gray-400 hover:text-white border border-arena-border transition-all">
-                        Orta Sıklet (83.9 kg)
-                    </button>
-                    <button onclick="renderRankings('lightweight')" id="rank-tab-lightweight" class="rank-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-arena-card text-gray-400 hover:text-white border border-arena-border transition-all">
-                        Hafif Sıklet (70.3 kg)
-                    </button>
-                    <button onclick="renderRankings('featherweight')" id="rank-tab-featherweight" class="rank-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-arena-card text-gray-400 hover:text-white border border-arena-border transition-all">
-                        Tüy Sıklet (65.8 kg)
-                    </button>
-                </div>
-            </div>
-
-            <!-- Sıralama İçerik Kartı -->
-            <div id="rankingsDisplay" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                <!-- JS ile dinamik olarak doldurulacak -->
-            </div>
-        </div>
-    </section>
-
-    <!-- 6. HABERLER VE ANALİZLER -->
-    <section id="haberler" class="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-                <span class="text-arena-red font-bold text-xs uppercase tracking-widest">OKTAGON GÜNDEMİ</span>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white uppercase mt-1">Haberler & Teknik Analizler</h2>
-            </div>
-
-            <!-- Kategori Filtreleme -->
-            <div class="flex flex-wrap gap-2">
-                <button onclick="filterNews('all')" id="news-cat-all" class="news-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-black transition-all">Tümü</button>
-                <button onclick="filterNews('Analiz')" id="news-cat-Analiz" class="news-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-arena-card text-gray-300 hover:text-white border border-arena-border transition-all">Analiz</button>
-                <button onclick="filterNews('Etkinlik')" id="news-cat-Etkinlik" class="news-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-arena-card text-gray-300 hover:text-white border border-arena-border transition-all">Etkinlik</button>
-                <button onclick="filterNews('Röportaj')" id="news-cat-Röportaj" class="news-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-arena-card text-gray-300 hover:text-white border border-arena-border transition-all">Röportaj</button>
-            </div>
-        </div>
-
-        <!-- Haber Kartları Grid -->
-        <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- JS ile doldurulacak -->
-        </div>
-    </section>
-
-    <!-- 7. ALT BİLGİ (FOOTER) -->
-    <footer class="bg-[#07090b] border-t border-arena-border pt-14 pb-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-arena-border">
-                
-                <!-- Marka & Açıklama -->
-                <div class="lg:col-span-4 space-y-4">
-                    <a href="#" class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-lg bg-arena-red flex items-center justify-center">
-                            <i class="fas fa-shield-alt text-white"></i>
-                        </div>
-                        <span class="font-display text-2xl font-bold tracking-wider text-white">ARENA <span class="text-arena-red">MMA</span></span>
-                    </a>
-                    <p class="text-sm text-gray-400 leading-relaxed">
-                        Türkiye'nin ve bölgenin en kapsamlı profesyonel karma dövüş sanatları portalı. Canlı müsabaka kartları, resmi sıklet klasmanları ve derinlemesine teknik analizler.
-                    </p>
-                    <!-- Sosyal Medya İkonları -->
-                    <div class="flex items-center gap-3 pt-2">
-                        <a href="#footer" onclick="showToast('ARENA MMA X (Twitter) hesabı açılıyor...', 'info')" aria-label="Twitter" class="w-10 h-10 rounded-lg bg-arena-card hover:bg-arena-red border border-arena-border flex items-center justify-center text-gray-300 hover:text-white transition-all">
-                            <i class="fab fa-x-twitter"></i>
-                        </a>
-                        <a href="#footer" onclick="showToast('ARENA MMA Instagram hesabı açılıyor...', 'info')" aria-label="Instagram" class="w-10 h-10 rounded-lg bg-arena-card hover:bg-arena-red border border-arena-border flex items-center justify-center text-gray-300 hover:text-white transition-all">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="#footer" onclick="showToast('ARENA MMA YouTube kanalı açılıyor...', 'info')" aria-label="YouTube" class="w-10 h-10 rounded-lg bg-arena-card hover:bg-arena-red border border-arena-border flex items-center justify-center text-gray-300 hover:text-white transition-all">
-                            <i class="fab fa-youtube"></i>
-                        </a>
-                        <a href="#footer" onclick="showToast('ARENA MMA Discord sunucusu açılıyor...', 'info')" aria-label="Discord" class="w-10 h-10 rounded-lg bg-arena-card hover:bg-arena-red border border-arena-border flex items-center justify-center text-gray-300 hover:text-white transition-all">
-                            <i class="fab fa-discord"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Hızlı Bağlantılar -->
-                <div class="lg:col-span-2 space-y-3">
-                    <h4 class="font-display text-base font-bold uppercase tracking-wider text-white">Navigasyon</h4>
-                    <ul class="space-y-2 text-sm text-gray-400">
-                        <li><a href="#etkinlik" class="hover:text-arena-gold transition-colors">ARENA 312 İstanbul</a></li>
-                        <li><a href="#mac-karti" class="hover:text-arena-gold transition-colors">Ana Kart & Ön Elemeler</a></li>
-                        <li><a href="#siralamalar" class="hover:text-arena-gold transition-colors">Sıklet Sıralamaları</a></li>
-                        <li><a href="#haberler" class="hover:text-arena-gold transition-colors">Haberler & Analizler</a></li>
-                    </ul>
-                </div>
-
-                <!-- Kurumsal -->
-                <div class="lg:col-span-2 space-y-3">
-                    <h4 class="font-display text-base font-bold uppercase tracking-wider text-white">Organizasyon</h4>
-                    <ul class="space-y-2 text-sm text-gray-400">
-                        <li><a href="#etkinlik" class="hover:text-arena-gold transition-colors">Müsabaka Kuralları</a></li>
-                        <li><a href="#siralamalar" class="hover:text-arena-gold transition-colors">Anti-Doping Politikası</a></li>
-                        <li><a href="#haberler" class="hover:text-arena-gold transition-colors">Basın Akreditasyonu</a></li>
-                        <li><a href="#anket" class="hover:text-arena-gold transition-colors">Taraftar Kulübü</a></li>
-                    </ul>
-                </div>
-
-                <!-- Bülten Aboneliği Formu -->
-                <div class="lg:col-span-4 space-y-3">
-                    <h4 class="font-display text-base font-bold uppercase tracking-wider text-white">Haftalık Dövüş Bülteni</h4>
-                    <p class="text-sm text-gray-400">
-                        Tartı sonuçları, yeni açıklanan eşleşmeler ve ön satış bilet duyuruları doğrudan e-postana gelsin.
-                    </p>
-                    <form id="newsletterForm" class="flex flex-col sm:flex-row gap-2 pt-1">
-                        <input type="email" id="newsletterEmail" required placeholder="E-posta adresiniz..." class="flex-1 px-4 py-2.5 rounded-xl bg-arena-card border border-arena-border text-sm text-white placeholder-gray-500 focus:outline-none focus:border-arena-red">
-                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-arena-red hover:bg-arena-redDark text-white font-bold text-sm transition-colors whitespace-nowrap">
-                            Abone Ol
-                        </button>
-                    </form>
-                </div>
-
-            </div>
-
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-                <p>&copy; 2026 ARENA MMA Championship. Tüm hakları saklıdır.</p>
-                <div class="flex items-center gap-6">
-                    <span>Gizlilik Politikası</span>
-                    <span>Kullanım Koşulları</span>
-                    <span>Çerez Ayarları</span>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- MODAL 1: SPORCU DETAYLI İSTATİSTİK KARŞILAŞTIRMA MODALI -->
-    <div id="boutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="relative w-full max-w-2xl rounded-2xl bg-arena-card border border-arena-border shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
-            <!-- Modal Üst Bar -->
-            <div class="flex items-center justify-between px-6 py-4 bg-arena-bg border-b border-arena-border">
-                <div>
-                    <span id="modalWeightClass" class="text-xs font-bold uppercase tracking-wider text-arena-gold">ORTA SIKLET UNVAN MAÇI</span>
-                    <h3 class="font-display text-xl font-bold text-white uppercase">Sporcu İstatistik Analizi</h3>
-                </div>
-                <button onclick="closeBoutModal()" aria-label="Kapat" class="w-9 h-9 rounded-lg bg-arena-card hover:bg-arena-red text-gray-400 hover:text-white flex items-center justify-center transition-colors">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-
-            <!-- Modal İçerik -->
-            <div id="boutModalBody" class="p-6 max-h-[80vh] overflow-y-auto space-y-6">
-                <!-- JS ile doldurulacak -->
-            </div>
-        </div>
+      <div class="header-pill" id="fanPointsPill">Tahmin Puanı: 0 XP</div>
     </div>
+  </header>
 
-    <!-- MODAL 2: HABER OKUMA MODALI -->
-    <div id="newsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="relative w-full max-w-2xl rounded-2xl bg-arena-card border border-arena-border shadow-2xl overflow-hidden">
-            <div class="flex items-center justify-between px-6 py-4 bg-arena-bg border-b border-arena-border">
-                <span id="newsModalCategory" class="px-2.5 py-1 rounded text-xs font-bold uppercase bg-arena-red/20 text-arena-red border border-arena-red/30">ANALİZ</span>
-                <button onclick="closeNewsModal()" aria-label="Kapat" class="w-9 h-9 rounded-lg bg-arena-card hover:bg-arena-red text-gray-400 hover:text-white flex items-center justify-center transition-colors">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div id="newsModalBody" class="p-6 sm:p-8 max-h-[80vh] overflow-y-auto space-y-4">
-                <!-- JS ile doldurulacak -->
-            </div>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="event-switcher" id="eventSwitcher">
+        <button class="ev-btn active" data-ev="arena312">ARENA 312 (Yaklaşan)</button>
+        <button class="ev-btn" data-ev="arena313">ARENA 313 (Ankara)</button>
+        <button class="ev-btn" data-ev="arena311">ARENA 311 (Sonuçlar)</button>
+      </div>
+
+      <div>
+        <div class="live-pill" id="eventStatusPill">
+          <span class="pulse-dot"></span>
+          <span id="eventStatusText">YAKLAŞAN ŞAMPİYONLUK GECESİ</span>
         </div>
+      </div>
+
+      <h1 id="heroTitle">ARENA 312: İstanbul Kemer Gecesi</h1>
+
+      <div class="hero-meta" id="heroMeta"></div>
+
+      <div class="headliner-box" id="headlinerBox"></div>
+
+      <div class="countdown" id="countdownWrap">
+        <div class="time-box"><span id="days">14</span><small>Gün</small></div>
+        <div class="time-box"><span id="hours">08</span><small>Saat</small></div>
+        <div class="time-box"><span id="minutes">42</span><small>Dakika</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>Saniye</small></div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn" id="reminderBtn">Hatırlatıcı Oluştur</button>
+        <button class="btn btn-outline" id="scorecardBtn">10-Puan Hakem Kartı</button>
+        <button class="btn btn-outline" id="ticketBtn">Bilet &amp; VIP</button>
+      </div>
     </div>
+  </section>
 
-    <!-- JAVASCRIPT UYGULAMA MANTIĞI -->
-    <script>
-        // ==========================================
-        // 1. VERİ SETLERİ (MAÇ KARTI, SIRALAMA, HABER)
-        // ==========================================
-        const fightData = {
-            main: [
-                {
-                    id: 'main-1',
-                    isTitleFight: true,
-                    weightClass: 'Orta Sıklet Unvan Maçı • 83.9 kg',
-                    rounds: '5 Raunt',
-                    fighterA: {
-                        name: 'Kaan Yılmaz',
-                        nickname: 'Demir Yumruk',
-                        country: '🇹🇷 Türkiye',
-                        record: '24-2-0',
-                        rank: 'ŞAMPİYON',
-                        height: '185 cm',
-                        reach: '191 cm',
-                        stance: 'Ortadoks',
-                        age: 29,
-                        winsBreakdown: { ko: 14, sub: 4, dec: 6 },
-                        sigStrikesPerMin: '5.42',
-                        takedownAcc: '%48'
-                    },
-                    fighterB: {
-                        name: 'Viktor Volkov',
-                        nickname: 'Kuzey Kurdu',
-                        country: '🇷🇸 Sırbistan',
-                        record: '19-0-0',
-                        rank: '#1',
-                        height: '188 cm',
-                        reach: '194 cm',
-                        stance: 'Ters Gard (Southpaw)',
-                        age: 27,
-                        winsBreakdown: { ko: 11, sub: 5, dec: 3 },
-                        sigStrikesPerMin: '4.88',
-                        takedownAcc: '%62'
-                    }
-                },
-                {
-                    id: 'main-2',
-                    isTitleFight: false,
-                    weightClass: 'Hafif Sıklet • 70.3 kg',
-                    rounds: '3 Raunt',
-                    fighterA: {
-                        name: 'Emre Karahan',
-                        nickname: 'Anadolu Aslanı',
-                        country: '🇹🇷 Türkiye',
-                        record: '18-3-0',
-                        rank: '#3',
-                        height: '178 cm',
-                        reach: '183 cm',
-                        stance: 'Ortadoks',
-                        age: 28,
-                        winsBreakdown: { ko: 7, sub: 8, dec: 3 },
-                        sigStrikesPerMin: '4.15',
-                        takedownAcc: '%55'
-                    },
-                    fighterB: {
-                        name: 'Rafael Costa',
-                        nickname: 'Fırtına',
-                        country: '🇧🇷 Brezilya',
-                        record: '21-4-0',
-                        rank: '#4',
-                        height: '175 cm',
-                        reach: '180 cm',
-                        stance: 'Ortadoks',
-                        age: 31,
-                        winsBreakdown: { ko: 6, sub: 11, dec: 4 },
-                        sigStrikesPerMin: '3.90',
-                        takedownAcc: '%51'
-                    }
-                },
-                {
-                    id: 'main-3',
-                    isTitleFight: false,
-                    weightClass: 'Ağır Sıklet • 120.2 kg',
-                    rounds: '3 Raunt',
-                    fighterA: {
-                        name: 'Marcus Vance',
-                        nickname: 'Balyoz',
-                        country: '🇺🇸 ABD',
-                        record: '15-2-0',
-                        rank: '#2',
-                        height: '196 cm',
-                        reach: '203 cm',
-                        stance: 'Ortadoks',
-                        age: 32,
-                        winsBreakdown: { ko: 13, sub: 0, dec: 2 },
-                        sigStrikesPerMin: '6.10',
-                        takedownAcc: '%30'
-                    },
-                    fighterB: {
-                        name: 'Giorgi Beridze',
-                        nickname: 'Kafkas Dağı',
-                        country: '🇬🇪 Gürcistan',
-                        record: '14-1-0',
-                        rank: '#5',
-                        height: '193 cm',
-                        reach: '198 cm',
-                        stance: 'Ters Gard (Southpaw)',
-                        age: 29,
-                        winsBreakdown: { ko: 8, sub: 3, dec: 3 },
-                        sigStrikesPerMin: '4.45',
-                        takedownAcc: '%64'
-                    }
-                },
-                {
-                    id: 'main-4',
-                    isTitleFight: false,
-                    weightClass: 'Tüy Sıklet • 65.8 kg',
-                    rounds: '3 Raunt',
-                    fighterA: {
-                        name: 'Arda Demir',
-                        nickname: 'Şahin',
-                        country: '🇹🇷 Türkiye',
-                        record: '13-1-0',
-                        rank: '#6',
-                        height: '173 cm',
-                        reach: '177 cm',
-                        stance: 'Switch',
-                        age: 25,
-                        winsBreakdown: { ko: 6, sub: 2, dec: 5 },
-                        sigStrikesPerMin: '5.80',
-                        takedownAcc: '%42'
-                    },
-                    fighterB: {
-                        name: 'Kenji Sato',
-                        nickname: 'Samuray',
-                        country: '🇯🇵 Japonya',
-                        record: '16-3-1',
-                        rank: '#7',
-                        height: '170 cm',
-                        reach: '174 cm',
-                        stance: 'Ortadoks',
-                        age: 27,
-                        winsBreakdown: { ko: 4, sub: 7, dec: 5 },
-                        sigStrikesPerMin: '4.60',
-                        takedownAcc: '%49'
-                    }
-                }
-            ],
-            prelims: [
-                {
-                    id: 'prelim-1',
-                    isTitleFight: false,
-                    weightClass: 'Yarı Orta Sıklet • 77.1 kg',
-                    rounds: '3 Raunt',
-                    fighterA: {
-                        name: 'Burak Özkan',
-                        nickname: 'Kasırga',
-                        country: '🇹🇷 Türkiye',
-                        record: '11-2-0',
-                        rank: '#11',
-                        height: '183 cm',
-                        reach: '187 cm',
-                        stance: 'Ortadoks',
-                        age: 26,
-                        winsBreakdown: { ko: 7, sub: 1, dec: 3 },
-                        sigStrikesPerMin: '5.12',
-                        takedownAcc: '%38'
-                    },
-                    fighterB: {
-                        name: 'Liam O’Connor',
-                        nickname: 'Kelt Savaşçısı',
-                        country: '🇮🇪 İrlanda',
-                        record: '12-3-0',
-                        rank: '#12',
-                        height: '180 cm',
-                        reach: '185 cm',
-                        stance: 'Ters Gard (Southpaw)',
-                        age: 28,
-                        winsBreakdown: { ko: 5, sub: 4, dec: 3 },
-                        sigStrikesPerMin: '4.75',
-                        takedownAcc: '%44'
-                    }
-                },
-                {
-                    id: 'prelim-2',
-                    isTitleFight: false,
-                    weightClass: 'Horoz Sıklet • 61.2 kg',
-                    rounds: '3 Raunt',
-                    fighterA: {
-                        name: 'Selim Aydın',
-                        nickname: 'Gölge',
-                        country: '🇹🇷 Türkiye',
-                        record: '9-0-0',
-                        rank: '#14',
-                        height: '170 cm',
-                        reach: '173 cm',
-                        stance: 'Ortadoks',
-                        age: 24,
-                        winsBreakdown: { ko: 4, sub: 3, dec: 2 },
-                        sigStrikesPerMin: '5.30',
-                        takedownAcc: '%52'
-                    },
-                    fighterB: {
-                        name: 'Mateo Silva',
-                        nickname: 'El Toro',
-                        country: '🇦🇷 Arjantin',
-                        record: '10-2-0',
-                        rank: '#15',
-                        height: '168 cm',
-                        reach: '171 cm',
-                        stance: 'Ortadoks',
-                        age: 26,
-                        winsBreakdown: { ko: 6, sub: 1, dec: 3 },
-                        sigStrikesPerMin: '4.95',
-                        takedownAcc: '%35'
-                    }
-                },
-                {
-                    id: 'prelim-3',
-                    isTitleFight: false,
-                    weightClass: 'Hafif Ağır Sıklet • 93.0 kg',
-                    rounds: '3 Raunt',
-                    fighterA: {
-                        name: 'Henrik Lindqvist',
-                        nickname: 'Viking',
-                        country: '🇸🇪 İsveç',
-                        record: '14-4-0',
-                        rank: '#10',
-                        height: '191 cm',
-                        reach: '196 cm',
-                        stance: 'Ortadoks',
-                        age: 30,
-                        winsBreakdown: { ko: 9, sub: 2, dec: 3 },
-                        sigStrikesPerMin: '4.30',
-                        takedownAcc: '%40'
-                    },
-                    fighterB: {
-                        name: 'Tarik Al-Mansoor',
-                        nickname: 'Çöl Şahini',
-                        country: '🇦🇪 BAE',
-                        record: '11-1-0',
-                        rank: '#13',
-                        height: '189 cm',
-                        reach: '192 cm',
-                        stance: 'Ters Gard (Southpaw)',
-                        age: 27,
-                        winsBreakdown: { ko: 5, sub: 4, dec: 2 },
-                        sigStrikesPerMin: '4.68',
-                        takedownAcc: '%57'
-                    }
-                }
-            ]
+  <main>
+    <!-- Maç Kartı ve Pick'em -->
+    <section id="etkinlik">
+      <div class="section-header">
+        <h2>Maç Kartı &amp; Tahmin Ligi</h2>
+        <div class="tabs">
+          <button class="tab-btn active" data-card="main">Ana Kart</button>
+          <button class="tab-btn" data-card="prelims">Ön Elemeler</button>
+        </div>
+      </div>
+      <p class="section-sub">Sporcuların fiziksel verilerini kıyaslamak için maç kartına dokunun veya kazanan + bitiriş yöntemini seçerek XP toplayın.</p>
+
+      <div class="fight-list" id="fightList"></div>
+
+      <div class="pickem-dashboard">
+        <div>
+          <h3 style="font-size:1rem; margin-bottom:0.2rem;">Kişisel Tahmin Kartın (Pick'em)</h3>
+          <p id="pickSummaryText" style="font-size:0.84rem; color:var(--text-muted);">Henüz maç seçimi yapmadınız.</p>
+        </div>
+        <div class="pickem-actions">
+          <button class="btn" style="padding:0.55rem 1rem; font-size:0.82rem;" id="sharePicksBtn">Tahminleri Kopyala</button>
+          <button class="tab-btn" id="clearPicksBtn">Sıfırla</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grand Prix Turnuva Ağacı -->
+    <section id="turnuva">
+      <div class="section-header">
+        <h2>Hafif Sıklet Grand Prix Turnuvası</h2>
+        <button class="tab-btn" id="resetBracketBtn">Turnuvayı Sıfırla</button>
+      </div>
+      <p class="section-sub">Yarı final eşleşmelerinde tur atlayacak sporculara dokunarak kendi şampiyonluk finalinizi oluşturun.</p>
+
+      <div class="bracket-wrap">
+        <div class="bracket-grid" id="bracketGrid"></div>
+      </div>
+    </section>
+
+    <!-- Sporcu Rehberi -->
+    <section id="sporcular">
+      <div class="section-header">
+        <h2>Sporcu Rehberi</h2>
+        <div class="tabs" id="rosterTabs">
+          <button class="tab-btn active" data-rweight="all">Tümü</button>
+          <button class="tab-btn" data-rweight="heavy">Ağır</button>
+          <button class="tab-btn" data-rweight="middle">Orta</button>
+          <button class="tab-btn" data-rweight="light">Hafif</button>
+          <button class="tab-btn" data-rweight="feather">Tüy</button>
+        </div>
+      </div>
+
+      <div class="roster-controls">
+        <input type="text" id="fighterSearch" class="search-input" placeholder="Sporcu adı, lakap veya ülke ara (örn. Emirhan, Türkiye, Brezilya)..." />
+      </div>
+
+      <div class="roster-grid" id="rosterGrid"></div>
+    </section>
+
+    <!-- Resmi Sıralamalar -->
+    <section id="siralamalar">
+      <div class="section-header">
+        <h2>Resmi Sıklet Sıralamaları</h2>
+        <div class="tabs" id="weightTabs">
+          <button class="tab-btn active" data-weight="p4p">P4P (Genel)</button>
+          <button class="tab-btn" data-weight="heavy">Ağır Sıklet</button>
+          <button class="tab-btn" data-weight="middle">Orta Sıklet</button>
+          <button class="tab-btn" data-weight="light">Hafif Sıklet</button>
+          <button class="tab-btn" data-weight="feather">Tüy Sıklet</button>
+        </div>
+      </div>
+
+      <div class="rankings-box" id="rankingsBox"></div>
+    </section>
+
+    <!-- Haberler ve Sıklet Limitleri -->
+    <section id="haberler">
+      <div class="section-header">
+        <h2>Haberler &amp; Teknik Analizler</h2>
+        <div class="tabs" id="newsTabs">
+          <button class="tab-btn active" data-cat="Tümü">Tümü</button>
+          <button class="tab-btn" data-cat="Analiz">Analiz</button>
+          <button class="tab-btn" data-cat="Duyuru">Duyuru</button>
+          <button class="tab-btn" data-cat="Röportaj">Röportaj</button>
+        </div>
+      </div>
+
+      <div class="news-grid" id="newsGrid"></div>
+
+      <div style="margin-top:2.5rem;">
+        <h3 style="font-size:1.15rem; margin-bottom:0.35rem;">Resmi ARENA MMA Sıklet Limitleri</h3>
+        <p style="font-size:0.84rem; color:var(--text-muted);">Uluslararası birleşik MMA kurallarına göre resmi tartı üst sınırları:</p>
+        <div class="divisions-strip">
+          <div class="div-card"><strong>Ağır Sıklet</strong><span>120.2 kg (265 lbs)</span></div>
+          <div class="div-card"><strong>Orta Sıklet</strong><span>83.9 kg (185 lbs)</span></div>
+          <div class="div-card"><strong>Velter Sıklet</strong><span>77.1 kg (170 lbs)</span></div>
+          <div class="div-card"><strong>Hafif Sıklet</strong><span>70.3 kg (155 lbs)</span></div>
+          <div class="div-card"><strong>Tüy Sıklet</strong><span>65.8 kg (145 lbs)</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>ARENA MMA</strong> &bull; Resmi Etkinlik, Grand Prix ve Sıralama Portalı</p>
+    <p style="margin-top:0.35rem;">&copy; 2026 Tüm hakları saklıdır.</p>
+  </footer>
+
+  <!-- Mobile Bottom Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Alt Menü">
+    <a href="#etkinlik">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
+      Maçlar
+    </a>
+    <a href="#turnuva">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      Turnuva
+    </a>
+    <a href="#sporcular">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Sporcular
+    </a>
+    <a href="#siralamalar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Sıralama
+    </a>
+    <a href="#haberler">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg>
+      Haberler
+    </a>
+  </nav>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <button class="close-modal" id="closeModal" aria-label="Kapat">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Bildirim</div>
+
+  <script>
+    function safeStorageGet(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    const fightersDB = {
+      emirhan: {
+        id: "emirhan",
+        initials: "EK",
+        color: "linear-gradient(135deg, #e11d48, #881337)",
+        name: "Emirhan Kaya",
+        nickname: "Anadolu Kaplanı",
+        division: "light",
+        divisionLabel: "Hafif Sıklet",
+        rank: "ŞAMPİYON",
+        isChamp: true,
+        record: "24-2-0",
+        country: "Türkiye",
+        height: "178 cm",
+        reach: "183 cm",
+        stance: "Ortadoks",
+        ko: 14,
+        sub: 6,
+        dec: 4,
+        strikingAcc: 56,
+        tdDef: 84,
+        cardio: 92,
+        form: ["G", "G", "G", "G", "M"],
+        bio: "Yüksek tempolu baskısı, güçlü güreş savunması ve keskin kombinasyonlarıyla hafif sıkletin kemer sahibi."
+      },
+      kowalski: {
+        id: "kowalski",
+        initials: "MK",
+        color: "linear-gradient(135deg, #2563eb, #1e3a8a)",
+        name: "Mateusz Kowalski",
+        nickname: "Demir Yumruk",
+        division: "light",
+        divisionLabel: "Hafif Sıklet",
+        rank: "#1 Aday",
+        isChamp: false,
+        record: "21-3-0",
+        country: "Polonya",
+        height: "180 cm",
+        reach: "185 cm",
+        stance: "Güney Pençesi",
+        ko: 9,
+        sub: 7,
+        dec: 5,
+        strikingAcc: 52,
+        tdDef: 79,
+        cardio: 88,
+        form: ["G", "G", "G", "M", "G"],
+        bio: "Sol direktleri ve kafes kenarı kontrolüyle rakiplerini yıpratan, Avrupa şampiyonu geçmişine sahip komple sporcu."
+      },
+      mendes: {
+        id: "mendes",
+        initials: "CM",
+        color: "linear-gradient(135deg, #059669, #064e3b)",
+        name: "Carlos Mendes",
+        nickname: "Samba",
+        division: "middle",
+        divisionLabel: "Orta Sıklet",
+        rank: "ŞAMPİYON",
+        isChamp: true,
+        record: "19-4-0",
+        country: "Brezilya",
+        height: "185 cm",
+        reach: "191 cm",
+        stance: "Ortadoks",
+        ko: 8,
+        sub: 9,
+        dec: 2,
+        strikingAcc: 49,
+        tdDef: 75,
+        cardio: 86,
+        form: ["G", "G", "M", "G", "G"],
+        bio: "3. derece siyah kuşak Brezilya Jiu-Jitsu ustası. Yer oyununda yakaladığı pozisyonları yüksek yüzdeyle bitiriyor."
+      },
+      hakan: {
+        id: "hakan",
+        initials: "HD",
+        color: "linear-gradient(135deg, #d97706, #78350f)",
+        name: "Hakan Demir",
+        nickname: "Bozkurt",
+        division: "middle",
+        divisionLabel: "Orta Sıklet",
+        rank: "#1 Aday",
+        isChamp: false,
+        record: "17-2-0",
+        country: "Türkiye",
+        height: "184 cm",
+        reach: "188 cm",
+        stance: "Değişken",
+        ko: 12,
+        sub: 2,
+        dec: 3,
+        strikingAcc: 58,
+        tdDef: 81,
+        cardio: 89,
+        form: ["G", "G", "G", "G", "G"],
+        bio: "Son 5 maçının tamamını kazanarak kemer adaylığına yükselen patlayıcı vuruş gücüne sahip orta sıklet yıldızı."
+      },
+      morozov: {
+        id: "morozov",
+        initials: "VM",
+        color: "linear-gradient(135deg, #4f46e5, #312e81)",
+        name: "Viktor Morozov",
+        nickname: "Çekiç",
+        division: "heavy",
+        divisionLabel: "Ağır Sıklet",
+        rank: "ŞAMPİYON",
+        isChamp: true,
+        record: "16-1-0",
+        country: "Ukrayna",
+        height: "193 cm",
+        reach: "198 cm",
+        stance: "Ortadoks",
+        ko: 13,
+        sub: 1,
+        dec: 2,
+        strikingAcc: 61,
+        tdDef: 86,
+        cardio: 82,
+        form: ["G", "G", "G", "G", "G"],
+        bio: "Ağır sıklette ilk raunt bitirişleriyle tanınan, olimpik boks altyapısına sahip dominant şampiyon."
+      },
+      vance: {
+        id: "vance",
+        initials: "DV",
+        color: "linear-gradient(135deg, #dc2626, #7f1d1d)",
+        name: "Darius Vance",
+        nickname: "Titan",
+        division: "heavy",
+        divisionLabel: "Ağır Sıklet",
+        rank: "#1 Aday",
+        isChamp: false,
+        record: "15-3-0",
+        country: "ABD",
+        height: "191 cm",
+        reach: "196 cm",
+        stance: "Ortadoks",
+        ko: 11,
+        sub: 2,
+        dec: 2,
+        strikingAcc: 54,
+        tdDef: 77,
+        cardio: 84,
+        form: ["G", "M", "G", "G", "G"],
+        bio: "Amerikan kolej güreşi kökenli atletik ağır sıklet. Hızlı ayak hareketleri ve sert sağ kroşeleriyle biliniyor."
+      },
+      arda: {
+        id: "arda",
+        initials: "AY",
+        color: "linear-gradient(135deg, #e11d48, #9f1239)",
+        name: "Arda Yılmaz",
+        nickname: "Fırtına",
+        division: "feather",
+        divisionLabel: "Tüy Sıklet",
+        rank: "#1 Aday",
+        isChamp: false,
+        record: "12-1-0",
+        country: "Türkiye",
+        height: "173 cm",
+        reach: "176 cm",
+        stance: "Güney Pençesi",
+        ko: 6,
+        sub: 4,
+        dec: 2,
+        strikingAcc: 55,
+        tdDef: 80,
+        cardio: 94,
+        form: ["G", "G", "G", "M", "G"],
+        bio: "Yüksek kardiyo kapasitesi ve seri tekmeleriyle 3 raunt boyunca temposunu hiç düşürmeyen genç yetenek."
+      },
+      oconnor: {
+        id: "oconnor",
+        initials: "LO",
+        color: "linear-gradient(135deg, #16a34a, #14532d)",
+        name: "Liam O'Connor",
+        nickname: "Kelt",
+        division: "feather",
+        divisionLabel: "Tüy Sıklet",
+        rank: "#2 Sıra",
+        isChamp: false,
+        record: "11-2-0",
+        country: "İrlanda",
+        height: "175 cm",
+        reach: "178 cm",
+        stance: "Ortadoks",
+        ko: 5,
+        sub: 3,
+        dec: 3,
+        strikingAcc: 51,
+        tdDef: 74,
+        cardio: 87,
+        form: ["G", "G", "M", "G", "G"],
+        bio: "Kontra vuruş uzmanlığı ve mesafe kontrolüyle öne çıkan disiplinli İrlandalı tüy sıklet temsilcisi."
+      },
+      giorgi: {
+        id: "giorgi",
+        initials: "GK",
+        color: "linear-gradient(135deg, #9333ea, #581c87)",
+        name: "Giorgi Kvaratskhelia",
+        nickname: "Kafkas Kartalı",
+        division: "feather",
+        divisionLabel: "Tüy Sıklet",
+        rank: "ŞAMPİYON",
+        isChamp: true,
+        record: "18-0-0",
+        country: "Gürcistan",
+        height: "172 cm",
+        reach: "175 cm",
+        stance: "Ortadoks",
+        ko: 5,
+        sub: 8,
+        dec: 5,
+        strikingAcc: 53,
+        tdDef: 91,
+        cardio: 95,
+        form: ["G", "G", "G", "G", "G"],
+        bio: "18 maçlık yenilgisiz serisi ve durdurulamaz güreş baskısıyla tüy sıkletin kemer sahibi."
+      },
+      murat: {
+        id: "murat",
+        initials: "MK",
+        color: "linear-gradient(135deg, #0284c7, #0c4a6e)",
+        name: "Murat Karahan",
+        nickname: "Demir Bilek",
+        division: "light",
+        divisionLabel: "Hafif Sıklet",
+        rank: "#3 Sıra",
+        isChamp: false,
+        record: "16-3-0",
+        country: "Türkiye",
+        height: "177 cm",
+        reach: "181 cm",
+        stance: "Ortadoks",
+        ko: 7,
+        sub: 6,
+        dec: 3,
+        strikingAcc: 50,
+        tdDef: 82,
+        cardio: 90,
+        form: ["G", "M", "G", "G", "G"],
+        bio: "Grekoromen güreş altyapısı ve bitmek bilmeyen kondisyonuyla Grand Prix turnuvasının güçlü favorilerinden."
+      },
+      costa: {
+        id: "costa",
+        initials: "RC",
+        color: "linear-gradient(135deg, #ca8a04, #713f12)",
+        name: "Rafael Costa",
+        nickname: "Kasırga",
+        division: "light",
+        divisionLabel: "Hafif Sıklet",
+        rank: "#2 Sıra",
+        isChamp: false,
+        record: "19-4-0",
+        country: "Brezilya",
+        height: "179 cm",
+        reach: "184 cm",
+        stance: "Güney Pençesi",
+        ko: 11,
+        sub: 5,
+        dec: 3,
+        strikingAcc: 57,
+        tdDef: 76,
+        cardio: 85,
+        form: ["G", "G", "M", "G", "G"],
+        bio: "Muay Thai diz darbeleri ve yüksek tempolu ayak oyunlarıyla tanınan Brezilyalı hafif sıklet yıldızı."
+      }
+    };
+
+    const eventsDB = {
+      arena312: {
+        status: "upcoming",
+        pill: "YAKLAŞAN ŞAMPİYONLUK GECESİ",
+        title: "ARENA 312: İstanbul Kemer Gecesi",
+        meta: ["Ülker Spor ve Etkinlik Salonu, İstanbul", "Ana Kart: 22:00 TSİ", "5 Raunt Kemer Maçı"],
+        headliner: { f1: "emirhan", f2: "kowalski", belt: "HAFİF SIKLET KEMER MAÇI" },
+        secondsLeft: (14 * 86400) + (8 * 3600) + (42 * 60),
+        cards: {
+          main: [
+            { id: "312_m1", weight: "Hafif Sıklet Kemer Maçı", isTitle: true, f1: "emirhan", f2: "kowalski", result: null },
+            { id: "312_m2", weight: "Orta Sıklet", isTitle: false, f1: "mendes", f2: "hakan", result: null },
+            { id: "312_m3", weight: "Ağır Sıklet", isTitle: false, f1: "morozov", f2: "vance", result: null }
+          ],
+          prelims: [
+            { id: "312_p1", weight: "Tüy Sıklet", isTitle: false, f1: "arda", f2: "oconnor", result: null },
+            { id: "312_p2", weight: "Hafif Sıklet", isTitle: false, f1: "murat", f2: "costa", result: null }
+          ]
+        }
+      },
+      arena313: {
+        status: "upcoming",
+        pill: "BİLETLER SATIŞTA • OCAK 2027",
+        title: "ARENA 313: Ankara Fight Night",
+        meta: ["Ankara Spor Salonu", "Ana Kart: 21:30 TSİ", "Tüy Sıklet Kemer Maçı"],
+        headliner: { f1: "giorgi", f2: "arda", belt: "TÜY SIKLET KEMER MAÇI" },
+        secondsLeft: (35 * 86400) + (11 * 3600) + (15 * 60),
+        cards: {
+          main: [
+            { id: "313_m1", weight: "Tüy Sıklet Kemer Maçı", isTitle: true, f1: "giorgi", f2: "arda", result: null },
+            { id: "313_m2", weight: "Hafif Sıklet", isTitle: false, f1: "murat", f2: "kowalski", result: null }
+          ],
+          prelims: [
+            { id: "313_p1", weight: "Orta Sıklet", isTitle: false, f1: "hakan", f2: "vance", result: null }
+          ]
+        }
+      },
+      arena311: {
+        status: "completed",
+        pill: "TAMAMLANAN ETKİNLİK • RESMİ SONUÇLAR",
+        title: "ARENA 311: İzmir Gecesi Sonuçları",
+        meta: ["Halkapınar Spor Salonu, İzmir", "Tamamlandı", "Gecenin Maçı: Morozov vs Vance"],
+        headliner: { f1: "morozov", f2: "vance", belt: "AĞIR SIKLET KEMER MAÇI" },
+        secondsLeft: 0,
+        cards: {
+          main: [
+            { id: "311_m1", weight: "Ağır Sıklet Kemer Maçı", isTitle: true, f1: "morozov", f2: "vance", result: "Kazanan: Viktor Morozov (2. Raunt TKO • 03:41)" },
+            { id: "311_m2", weight: "Orta Sıklet", isTitle: false, f1: "mendes", f2: "costa", result: "Kazanan: Carlos Mendes (3. Raunt Pes Ettirme • 02:18)" }
+          ],
+          prelims: [
+            { id: "311_p1", weight: "Tüy Sıklet", isTitle: false, f1: "arda", f2: "oconnor", result: "Kazanan: Arda Yılmaz (Oy Birliğiyle Puan Kararı)" }
+          ]
+        }
+      }
+    };
+
+    const rankingsData = {
+      p4p: {
+        champTitle: "P4P #1 LİDERİ",
+        champName: "Emirhan Kaya (24-2-0 • Hafif Sıklet)",
+        champId: "emirhan",
+        rows: [
+          { name: "Viktor Morozov", id: "morozov", trend: "same", text: "—" },
+          { name: "Giorgi Kvaratskhelia", id: "giorgi", trend: "up", text: "▲ +1" },
+          { name: "Carlos Mendes", id: "mendes", trend: "down", text: "▼ -1" },
+          { name: "Hakan Demir", id: "hakan", trend: "up", text: "▲ +2" },
+          { name: "Mateusz Kowalski", id: "kowalski", trend: "same", text: "—" }
+        ]
+      },
+      heavy: {
+        champTitle: "AĞIR SIKLET ŞAMPİYONU",
+        champName: "Viktor Morozov (16-1-0)",
+        champId: "morozov",
+        rows: [
+          { name: "Darius Vance", id: "vance", trend: "same", text: "—" },
+          { name: "Tarik Al-Mansoor", id: null, trend: "up", text: "▲ +1" },
+          { name: "Stefan Novak", id: null, trend: "down", text: "▼ -1" },
+          { name: "Boran Çelik", id: null, trend: "up", text: "▲ +1" },
+          { name: "Lucas Silva", id: null, trend: "same", text: "—" }
+        ]
+      },
+      middle: {
+        champTitle: "ORTA SIKLET ŞAMPİYONU",
+        champName: "Carlos Mendes (19-4-0)",
+        champId: "mendes",
+        rows: [
+          { name: "Hakan Demir", id: "hakan", trend: "up", text: "▲ +1" },
+          { name: "Marco Bellini", id: null, trend: "down", text: "▼ -1" },
+          { name: "Andrei Popescu", id: null, trend: "same", text: "—" },
+          { name: "Samet Aydın", id: null, trend: "up", text: "▲ +2" },
+          { name: "Noah Brooks", id: null, trend: "same", text: "—" }
+        ]
+      },
+      light: {
+        champTitle: "HAFİF SIKLET ŞAMPİYONU",
+        champName: "Emirhan Kaya (24-2-0)",
+        champId: "emirhan",
+        rows: [
+          { name: "Mateusz Kowalski", id: "kowalski", trend: "same", text: "—" },
+          { name: "Rafael Costa", id: "costa", trend: "up", text: "▲ +1" },
+          { name: "Murat Karahan", id: "murat", trend: "down", text: "▼ -1" },
+          { name: "Denis Volkov", id: null, trend: "same", text: "—" },
+          { name: "Julian Perez", id: null, trend: "up", text: "▲ +1" }
+        ]
+      },
+      feather: {
+        champTitle: "TÜY SIKLET ŞAMPİYONU",
+        champName: "Giorgi Kvaratskhelia (18-0-0)",
+        champId: "giorgi",
+        rows: [
+          { name: "Arda Yılmaz", id: "arda", trend: "up", text: "▲ +1" },
+          { name: "Liam O'Connor", id: "oconnor", trend: "down", text: "▼ -1" },
+          { name: "Diego Morales", id: null, trend: "same", text: "—" },
+          { name: "Kaan Öztürk", id: null, trend: "up", text: "▲ +1" },
+          { name: "Sora Takahashi", id: null, trend: "same", text: "—" }
+        ]
+      }
+    };
+
+    const newsItems = [
+      {
+        cat: "Analiz",
+        title: "Emirhan Kaya vs. Kowalski: Yer Oyunu ve Mesafe Kontrolü",
+        summary: "Ana maç öncesinde iki sporcunun güreş savunması ve 5 rauntluk kondisyon verilerini inceledik.",
+        fullText: "ARENA 312 ana maçında şampiyon Emirhan Kaya, %84'lük takedown savunma oranıyla dikkat çekiyor. Rakibi Mateusz Kowalski ise sol direktleri ve kafes kenarı baskısıyla bilinen disiplinli bir güreşçi. İlk iki rauntta merkez kontrolünü alan sporcu kemere bir adım daha yakın olacak.",
+        date: "16 Aralık 2026",
+        readTime: "3 dk okuma"
+      },
+      {
+        cat: "Duyuru",
+        title: "ARENA 312 Tartı Töreni Taraftara Açık Yapılacak",
+        summary: "Organizasyon öncesi resmi seremoni tartısı Cuma günü saat 18:00'de gerçekleştirilecek.",
+        fullText: "İstanbul'da düzenlenecek dev gece öncesinde sporcuların son kez yüz yüze geleceği seremoni tartısı tüm sporseverlere ücretsiz olarak açık olacak. Kapılar etkinlikten 1 saat önce açılacaktır.",
+        date: "15 Aralık 2026",
+        readTime: "2 dk okuma"
+      },
+      {
+        cat: "Röportaj",
+        title: "Hakan Demir: 'İstanbul Seyircisi Önünde Kemer Maçını Alacağım'",
+        summary: "5 maçlık galibiyet serisi yakalayan orta sıklet yıldızı kamp sürecini anlattı.",
+        fullText: "Hazırlık kampını İstanbul'da tamamlayan Hakan Demir, Carlos Mendes'in yer oyununa karşı özel güreş antrenmanları yaptığını belirtti: 'Rakibimin jiu-jitsu seviyesine saygı duyuyorum ama ayakta hızım ve kondisyonumla maçın kontrolünü elime alacağım.'",
+        date: "14 Aralık 2026",
+        readTime: "4 dk okuma"
+      }
+    ];
+
+    // State
+    let currentEventKey = "arena312";
+    let currentCardTab = "main";
+    let userPicks = safeStorageGet("arena_picks_v3", {});
+    let bracketState = safeStorageGet("arena_bracket_v1", { sf1: null, sf2: null, champ: null });
+    let activeCountdownSeconds = eventsDB.arena312.secondsLeft;
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    function updateFanPoints() {
+      let xp = 0;
+      Object.values(userPicks).forEach(p => {
+        xp += p.method ? 150 : 100;
+      });
+      if (bracketState.champ) xp += 200;
+      document.getElementById("fanPointsPill").textContent = `Tahmin Puanı: ${xp} XP`;
+    }
+
+    // Render Event Hero & Cards
+    function renderEvent(evKey) {
+      currentEventKey = evKey;
+      const ev = eventsDB[evKey];
+      activeCountdownSeconds = ev.secondsLeft;
+
+      const pill = document.getElementById("eventStatusPill");
+      pill.className = "live-pill" + (ev.status === "completed" ? " completed" : "");
+      document.getElementById("eventStatusText").textContent = ev.pill;
+      document.getElementById("heroTitle").textContent = ev.title;
+
+      document.getElementById("heroMeta").innerHTML = ev.meta.map(m => `<span>${m}</span>`).join("");
+
+      const f1 = fightersDB[ev.headliner.f1];
+      const f2 = fightersDB[ev.headliner.f2];
+      document.getElementById("headlinerBox").innerHTML = `
+        <div class="hl-fighter">
+          <div class="avatar-crest" style="background:${f1.color}">${f1.initials}</div>
+          <div class="hl-name">${f1.name}</div>
+          <div class="hl-sub">${f1.country} &bull; ${f1.record}</div>
+        </div>
+        <div class="hl-center">
+          <div class="belt-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            ${ev.headliner.belt}
+          </div>
+          <div style="font-size:1.25rem; font-weight:900; color:var(--accent);">VS</div>
+        </div>
+        <div class="hl-fighter">
+          <div class="avatar-crest" style="background:${f2.color}">${f2.initials}</div>
+          <div class="hl-name">${f2.name}</div>
+          <div class="hl-sub">${f2.country} &bull; ${f2.record}</div>
+        </div>
+      `;
+
+      document.getElementById("countdownWrap").style.display = ev.status === "completed" ? "none" : "flex";
+      renderFights(currentCardTab);
+    }
+
+    function renderFights(tab) {
+      currentCardTab = tab;
+      const list = document.getElementById("fightList");
+      list.innerHTML = "";
+      const fights = eventsDB[currentEventKey].cards[tab] || [];
+
+      fights.forEach(fight => {
+        const f1 = fightersDB[fight.f1];
+        const f2 = fightersDB[fight.f2];
+        const pick = userPicks[fight.id] || {};
+
+        const card = document.createElement("div");
+        card.className = "fight-card" + (fight.isTitle ? " title-fight" : "");
+
+        let bottomHtml = "";
+        if (fight.result) {
+          bottomHtml = `
+            <div class="result-banner">${fight.result}</div>
+            <div style="text-align:right; margin-top:0.65rem;">
+              <button class="compare-link" onclick="openCompareModal('${fight.f1}', '${fight.f2}', '${fight.weight}')">Maç İstatistiklerini İncele &rarr;</button>
+            </div>
+          `;
+        } else {
+          bottomHtml = `
+            <div class="fight-actions-bar">
+              <div class="pick-controls">
+                <button class="pick-btn ${pick.fighter === f1.id ? 'picked' : ''}" onclick="setPick('${fight.id}', '${f1.id}')">
+                  ${pick.fighter === f1.id ? '✓ ' : ''}${f1.name}
+                </button>
+                <button class="pick-btn ${pick.fighter === f2.id ? 'picked' : ''}" onclick="setPick('${fight.id}', '${f2.id}')">
+                  ${pick.fighter === f2.id ? '✓ ' : ''}${f2.name}
+                </button>
+                <select class="method-select" aria-label="Bitiriş Yöntemi" onchange="setPickMethod('${fight.id}', this.value)">
+                  <option value="" ${!pick.method ? 'selected' : ''}>Yöntem Seç (+50 XP)</option>
+                  <option value="KO/TKO" ${pick.method === 'KO/TKO' ? 'selected' : ''}>Nakavt / TKO</option>
+                  <option value="Pes Ettirme" ${pick.method === 'Pes Ettirme' ? 'selected' : ''}>Pes Ettirme (SUB)</option>
+                  <option value="Puan Kararı" ${pick.method === 'Puan Kararı' ? 'selected' : ''}>Hakem Kararı</option>
+                </select>
+              </div>
+              <button class="compare-link" onclick="openCompareModal('${fight.f1}', '${fight.f2}', '${fight.weight}')">
+                Tale of the Tape &rarr;
+              </button>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="fight-top" onclick="openCompareModal('${fight.f1}', '${fight.f2}', '${fight.weight}')">
+            <div class="fighter-row-left">
+              <div class="avatar-crest" style="background:${f1.color}">${f1.initials}</div>
+              <div>
+                <span class="fighter-rank-tag">${f1.rank}</span>
+                <div class="fighter-name">${f1.name}</div>
+                <div class="fighter-meta">${f1.country} &bull; ${f1.record}</div>
+              </div>
+            </div>
+
+            <div class="vs-center">
+              <strong>VS</strong>
+              <span class="weight-pill">${fight.weight}</span>
+            </div>
+
+            <div class="fighter-row-right">
+              <div>
+                <span class="fighter-rank-tag">${f2.rank}</span>
+                <div class="fighter-name">${f2.name}</div>
+                <div class="fighter-meta">${f2.country} &bull; ${f2.record}</div>
+              </div>
+              <div class="avatar-crest" style="background:${f2.color}">${f2.initials}</div>
+            </div>
+          </div>
+          ${bottomHtml}
+        `;
+        list.appendChild(card);
+      });
+
+      updatePickSummary();
+    }
+
+    function setPick(fightId, fighterId) {
+      const existing = userPicks[fightId] || {};
+      userPicks[fightId] = { fighter: fighterId, method: existing.method || "" };
+      safeStorageSet("arena_picks_v3", userPicks);
+      renderFights(currentCardTab);
+      updateFanPoints();
+      showToast(`${fightersDB[fighterId].name} tahmin listene eklendi (+100 XP)!`);
+    }
+
+    function setPickMethod(fightId, method) {
+      const existing = userPicks[fightId];
+      if (!existing || !existing.fighter) {
+        showToast("Önce kazanan sporcuyu seçin.");
+        renderFights(currentCardTab);
+        return;
+      }
+      userPicks[fightId].method = method;
+      safeStorageSet("arena_picks_v3", userPicks);
+      updatePickSummary();
+      updateFanPoints();
+      if (method) showToast(`Bitiriş yöntemi kaydedildi: ${method} (+50 XP)!`);
+    }
+
+    function updatePickSummary() {
+      const entries = Object.values(userPicks).filter(e => e && e.fighter);
+      const textEl = document.getElementById("pickSummaryText");
+      if (entries.length === 0) {
+        textEl.textContent = "Henüz maç seçimi yapmadınız. Yukarıdaki karşılaşmalardan favorilerinizi seçin.";
+        return;
+      }
+      const listStr = entries.map(e => {
+        const name = fightersDB[e.fighter]?.name || "";
+        return e.method ? `${name} (${e.method})` : name;
+      }).join(" • ");
+      textEl.innerHTML = `<strong>${entries.length} tahmin:</strong> ${listStr}`;
+    }
+
+    // Grand Prix Bracket
+    function renderBracket() {
+      const sf1A = fightersDB.emirhan;
+      const sf1B = fightersDB.murat;
+      const sf2A = fightersDB.kowalski;
+      const sf2B = fightersDB.costa;
+
+      const finA = bracketState.sf1 ? fightersDB[bracketState.sf1] : null;
+      const finB = bracketState.sf2 ? fightersDB[bracketState.sf2] : null;
+      const champ = bracketState.champ ? fightersDB[bracketState.champ] : null;
+
+      document.getElementById("bracketGrid").innerHTML = `
+        <div class="bracket-col">
+          <h4>Yarı Finaller</h4>
+          <div class="b-match">
+            <div class="b-slot ${bracketState.sf1 === sf1A.id ? 'winner' : ''}" onclick="advanceBracket('sf1', '${sf1A.id}')">
+              <span>${sf1A.name}</span><span>${sf1A.record}</span>
+            </div>
+            <div class="b-slot ${bracketState.sf1 === sf1B.id ? 'winner' : ''}" onclick="advanceBracket('sf1', '${sf1B.id}')">
+              <span>${sf1B.name}</span><span>${sf1B.record}</span>
+            </div>
+          </div>
+          <div class="b-match">
+            <div class="b-slot ${bracketState.sf2 === sf2A.id ? 'winner' : ''}" onclick="advanceBracket('sf2', '${sf2A.id}')">
+              <span>${sf2A.name}</span><span>${sf2A.record}</span>
+            </div>
+            <div class="b-slot ${bracketState.sf2 === sf2B.id ? 'winner' : ''}" onclick="advanceBracket('sf2', '${sf2B.id}')">
+              <span>${sf2B.name}</span><span>${sf2B.record}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bracket-col">
+          <h4>Grand Prix Finali</h4>
+          <div class="b-match">
+            <div class="b-slot ${finA && bracketState.champ === finA.id ? 'winner' : ''}" onclick="${finA ? `advanceBracket('champ', '${finA.id}')` : ''}">
+              <span>${finA ? finA.name : 'Yarı Final 1 Galibi'}</span>
+              <span>${finA ? 'Seç' : '—'}</span>
+            </div>
+            <div class="b-slot ${finB && bracketState.champ === finB.id ? 'winner' : ''}" onclick="${finB ? `advanceBracket('champ', '${finB.id}')` : ''}">
+              <span>${finB ? finB.name : 'Yarı Final 2 Galibi'}</span>
+              <span>${finB ? 'Seç' : '—'}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bracket-col">
+          <h4>Turnuva Şampiyonu</h4>
+          <div class="b-champ-box">
+            <div style="color:var(--gold); font-size:0.75rem; font-weight:800; letter-spacing:1px; margin-bottom:0.35rem;">GRAND PRIX KEMERİ</div>
+            <strong style="font-size:1.15rem; display:block;">${champ ? champ.name : 'Finalistleri Seçin'}</strong>
+            <span style="font-size:0.8rem; color:var(--text-muted);">${champ ? `${champ.country} • ${champ.record}` : 'Şampiyonu belirlemek için finale tıklayın'}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function advanceBracket(stage, fighterId) {
+      if (stage === "sf1") {
+        bracketState.sf1 = fighterId;
+        if (bracketState.champ && bracketState.champ !== bracketState.sf1 && bracketState.champ !== bracketState.sf2) {
+          bracketState.champ = null;
+        }
+      } else if (stage === "sf2") {
+        bracketState.sf2 = fighterId;
+        if (bracketState.champ && bracketState.champ !== bracketState.sf1 && bracketState.champ !== bracketState.sf2) {
+          bracketState.champ = null;
+        }
+      } else if (stage === "champ") {
+        bracketState.champ = fighterId;
+        showToast(`${fightersDB[fighterId].name} Grand Prix şampiyonun oldu (+200 XP)!`);
+      }
+      safeStorageSet("arena_bracket_v1", bracketState);
+      renderBracket();
+      updateFanPoints();
+    }
+
+    // Compare Modal (Tale of the Tape)
+    function openCompareModal(id1, id2, weightTitle) {
+      const f1 = fightersDB[id1];
+      const f2 = fightersDB[id2];
+      const accPct1 = Math.round((f1.strikingAcc / (f1.strikingAcc + f2.strikingAcc)) * 100);
+      const tdPct1 = Math.round((f1.tdDef / (f1.tdDef + f2.tdDef)) * 100);
+      const cardPct1 = Math.round((f1.cardio / (f1.cardio + f2.cardio)) * 100);
+
+      document.getElementById("modalContent").innerHTML = `
+        <span class="fc-badge gold">${weightTitle}</span>
+        <h3 style="margin:0.65rem 0 0.25rem; font-size:1.22rem;">${f1.name} vs ${f2.name}</h3>
+        <p style="color:var(--text-muted); font-size:0.82rem;">Resmi Fiziksel &amp; Teknik Karşılaştırma</p>
+
+        <table class="stat-table">
+          <tr><td><strong>${f1.record}</strong></td><td>Kariyer Rekoru</td><td><strong>${f2.record}</strong></td></tr>
+          <tr><td>${f1.ko} KO / ${f1.sub} SUB</td><td>Bitiriş Dağılımı</td><td>${f2.ko} KO / ${f2.sub} SUB</td></tr>
+          <tr><td>${f1.country}</td><td>Ülke</td><td>${f2.country}</td></tr>
+          <tr><td>${f1.height}</td><td>Boy</td><td>${f2.height}</td></tr>
+          <tr><td>${f1.reach}</td><td>Uzanma Mesafesi</td><td>${f2.reach}</td></tr>
+          <tr><td>${f1.stance}</td><td>Gard Duruşu</td><td>${f2.stance}</td></tr>
+        </table>
+
+        <div class="skill-bar-row">
+          <div class="skill-bar-labels"><span><strong>%${f1.strikingAcc}</strong></span><span style="color:var(--text-muted)">Vuruş İsabeti</span><span><strong>%${f2.strikingAcc}</strong></span></div>
+          <div class="dual-bar"><div class="dual-left" style="width:${accPct1}%"></div><div class="dual-right" style="width:${100 - accPct1}%"></div></div>
+        </div>
+
+        <div class="skill-bar-row">
+          <div class="skill-bar-labels"><span><strong>%${f1.tdDef}</strong></span><span style="color:var(--text-muted)">Güreş Savunması</span><span><strong>%${f2.tdDef}</strong></span></div>
+          <div class="dual-bar"><div class="dual-left" style="width:${tdPct1}%"></div><div class="dual-right" style="width:${100 - tdPct1}%"></div></div>
+        </div>
+
+        <div class="skill-bar-row">
+          <div class="skill-bar-labels"><span><strong>${f1.cardio}/100</strong></span><span style="color:var(--text-muted)">Kondisyon Endeksi</span><span><strong>${f2.cardio}/100</strong></span></div>
+          <div class="dual-bar"><div class="dual-left" style="width:${cardPct1}%"></div><div class="dual-right" style="width:${100 - cardPct1}%"></div></div>
+        </div>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    // Fighter Profile Modal
+    function openFighterModal(id) {
+      const f = fightersDB[id];
+      if (!f) return;
+      const formHtml = f.form.map(res => `<span class="${res === 'G' ? 'f-win' : 'f-loss'}">${res}</span>`).join("");
+
+      document.getElementById("modalContent").innerHTML = `
+        <div style="display:flex; align-items:center; gap:0.9rem; margin-bottom:0.85rem;">
+          <div class="avatar-crest" style="width:54px; height:54px; font-size:1.1rem; background:${f.color}">${f.initials}</div>
+          <div>
+            <span class="fc-badge ${f.isChamp ? 'gold' : ''}">${f.divisionLabel} &bull; ${f.rank}</span>
+            <h3 style="margin-top:0.35rem; font-size:1.3rem;">${f.name}</h3>
+            <p style="color:var(--gold); font-size:0.82rem; font-weight:700;">"${f.nickname}" &bull; ${f.country}</p>
+          </div>
+        </div>
+
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:1rem;">${f.bio}</p>
+
+        <div class="fc-stats-mini" style="margin-bottom:1rem;">
+          <div><strong>${f.record}</strong><span>Rekor</span></div>
+          <div><strong>${f.ko}</strong><span>KO / TKO</span></div>
+          <div><strong>${f.sub}</strong><span>Pes Ettirme</span></div>
+        </div>
+
+        <table class="stat-table">
+          <tr><td>Boy / Uzanma</td><td></td><td><strong>${f.height} / ${f.reach}</strong></td></tr>
+          <tr><td>Duruş (Gard)</td><td></td><td><strong>${f.stance}</strong></td></tr>
+          <tr><td>Vuruş İsabeti</td><td></td><td><strong>%${f.strikingAcc}</strong></td></tr>
+          <tr><td>Güreş Savunması</td><td></td><td><strong>%${f.tdDef}</strong></td></tr>
+        </table>
+
+        <div style="margin-top:1rem;">
+          <span style="font-size:0.78rem; color:var(--text-muted);">Son 5 Maç Formu:</span>
+          <div class="form-badges">${formHtml}</div>
+        </div>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    // Roster
+    let rosterFilter = "all";
+    function renderRoster() {
+      const query = document.getElementById("fighterSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("rosterGrid");
+      grid.innerHTML = "";
+
+      const list = Object.values(fightersDB).filter(f => {
+        const matchDiv = rosterFilter === "all" || f.division === rosterFilter;
+        const matchText = f.name.toLowerCase().includes(query) ||
+                          f.country.toLowerCase().includes(query) ||
+                          f.nickname.toLowerCase().includes(query);
+        return matchDiv && matchText;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `<p style="color:var(--text-muted);">Aramanızla eşleşen sporcu bulunamadı.</p>`;
+        return;
+      }
+
+      list.forEach(f => {
+        const card = document.createElement("div");
+        card.className = "fighter-card" + (f.isChamp ? " champ-card" : "");
+        card.innerHTML = `
+          <div>
+            <div class="fc-header">
+              <div class="avatar-crest" style="background:${f.color}">${f.initials}</div>
+              <div>
+                <span class="fc-badge ${f.isChamp ? 'gold' : ''}">${f.divisionLabel} &bull; ${f.rank}</span>
+                <h3 style="margin-top:0.35rem; font-size:1.05rem;">${f.name}</h3>
+                <p style="color:var(--text-muted); font-size:0.78rem;">"${f.nickname}" &bull; ${f.country}</p>
+              </div>
+            </div>
+          </div>
+          <div class="fc-stats-mini">
+            <div><strong>${f.record}</strong><span>Rekor</span></div>
+            <div><strong>${f.ko}</strong><span>KO</span></div>
+            <div><strong>${f.sub}</strong><span>SUB</span></div>
+          </div>
+        `;
+        card.onclick = () => openFighterModal(f.id);
+        grid.appendChild(card);
+      });
+    }
+
+    // Rankings
+    function renderRankings(key) {
+      const data = rankingsData[key];
+      const box = document.getElementById("rankingsBox");
+      let html = `
+        <div class="champ-banner" onclick="openFighterModal('${data.champId}')">
+          <div>
+            <div class="champ-label">${data.champTitle}</div>
+            <strong style="font-size:1.1rem">${data.champName}</strong>
+          </div>
+          <span style="color:var(--gold); font-weight:900; font-size:1.1rem;">#C</span>
+        </div>
+      `;
+
+      data.rows.forEach((row, idx) => {
+        const trendClass = row.trend === "up" ? "trend-up" : (row.trend === "down" ? "trend-down" : "trend-same");
+        html += `
+          <div class="rank-row" ${row.id ? `onclick="openFighterModal('${row.id}')"` : ""}>
+            <div class="rank-left">
+              <span class="rank-num">#${idx + 1}</span>
+              <strong>${row.name}</strong>
+            </div>
+            <span class="${trendClass}">${row.text}</span>
+          </div>
+        `;
+      });
+
+      box.innerHTML = html;
+    }
+
+    // News
+    function renderNews(cat) {
+      const grid = document.getElementById("newsGrid");
+      grid.innerHTML = "";
+      const filtered = cat === "Tümü" ? newsItems : newsItems.filter(n => n.cat === cat);
+
+      filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "news-card";
+        card.innerHTML = `
+          <div>
+            <div class="news-cat">${item.cat}</div>
+            <h3>${item.title}</h3>
+            <p>${item.summary}</p>
+          </div>
+          <div class="news-footer">
+            <span>${item.date}</span>
+            <span>${item.readTime} &rarr;</span>
+          </div>
+        `;
+        card.onclick = () => {
+          document.getElementById("modalContent").innerHTML = `
+            <div class="news-cat">${item.cat} &bull; ${item.date}</div>
+            <h3 style="margin-bottom:0.85rem; font-size:1.22rem;">${item.title}</h3>
+            <p style="color:var(--text-muted); line-height:1.8;">${item.fullText}</p>
+          `;
+          document.getElementById("modalBackdrop").classList.add("open");
         };
+        grid.appendChild(card);
+      });
+    }
 
-        const rankingsData = {
-            heavyweight: {
-                divisionName: 'Ağır Sıklet (120.2 kg)',
-                champion: { name: 'Aleksandr Morozov', country: '🇷🇺 Rusya', record: '22-1-0', defenses: '3 Kemer Savunması' },
-                contenders: [
-                    { rank: 1, name: 'Stipe Novak', country: '🇭🇷 Hırvatistan', record: '18-3-0', trend: 'same' },
-                    { rank: 2, name: 'Marcus Vance', country: '🇺🇸 ABD', record: '15-2-0', trend: 'up' },
-                    { rank: 3, name: 'Tai Tuivasa-Jr', country: '🇦🇺 Avustralya', record: '16-4-0', trend: 'down' },
-                    { rank: 4, name: 'Moussa Diallo', country: '🇫🇷 Fransa', record: '14-2-0', trend: 'up' },
-                    { rank: 5, name: 'Giorgi Beridze', country: '🇬🇪 Gürcistan', record: '14-1-0', trend: 'same' }
-                ]
-            },
-            middleweight: {
-                divisionName: 'Orta Sıklet (83.9 kg)',
-                champion: { name: 'Kaan Yılmaz', country: '🇹🇷 Türkiye', record: '24-2-0', defenses: '2 Kemer Savunması' },
-                contenders: [
-                    { rank: 1, name: 'Viktor Volkov', country: '🇷🇸 Sırbistan', record: '19-0-0', trend: 'same' },
-                    { rank: 2, name: 'Dricus Van Der Berg', country: '🇿🇦 Güney Afrika', record: '21-3-0', trend: 'same' },
-                    { rank: 3, name: 'Caio Oliveira', country: '🇧🇷 Brezilya', record: '17-2-0', trend: 'up' },
-                    { rank: 4, name: 'Sean Strickland-II', country: '🇺🇸 ABD', record: '28-6-0', trend: 'down' },
-                    { rank: 5, name: 'Nassourdine K.', country: '🇫🇷 Fransa', record: '15-4-0', trend: 'up' }
-                ]
-            },
-            lightweight: {
-                divisionName: 'Hafif Sıklet (70.3 kg)',
-                champion: { name: 'Islam Magomedov', country: '🇷🇺 Rusya', record: '26-1-0', defenses: '4 Kemer Savunması' },
-                contenders: [
-                    { rank: 1, name: 'Arman Petrosyan', country: '🇦🇲 Ermenistan', record: '22-3-0', trend: 'same' },
-                    { rank: 2, name: 'Charles Mendes', country: '🇧🇷 Brezilya', record: '34-10-0', trend: 'same' },
-                    { rank: 3, name: 'Emre Karahan', country: '🇹🇷 Türkiye', record: '18-3-0', trend: 'up' },
-                    { rank: 4, name: 'Rafael Costa', country: '🇧🇷 Brezilya', record: '21-4-0', trend: 'down' },
-                    { rank: 5, name: 'Justin Miller', country: '🇺🇸 ABD', record: '25-5-0', trend: 'same' }
-                ]
-            },
-            featherweight: {
-                divisionName: 'Tüy Sıklet (65.8 kg)',
-                champion: { name: 'Ilia Topuria-K', country: '🇪🇸 İspanya', record: '16-0-0', defenses: '1 Kemer Savunması' },
-                contenders: [
-                    { rank: 1, name: 'Max Holloway-Jr', country: '🇺🇸 ABD', record: '26-7-0', trend: 'same' },
-                    { rank: 2, name: 'Alexander Volkan', country: '🇦🇺 Avustralya', record: '26-4-0', trend: 'same' },
-                    { rank: 3, name: 'Movsar Evloev', country: '🇷🇺 Rusya', record: '18-0-0', trend: 'up' },
-                    { rank: 4, name: 'Diego Lopes', country: '🇧🇷 Brezilya', record: '25-6-0', trend: 'up' },
-                    { rank: 5, name: 'Yair Rodriguez', country: '🇲🇽 Meksika', record: '19-5-0', trend: 'down' }
-                ]
-            }
-        };
+    // 10-Point Must Scorecard Simulator
+    document.getElementById("scorecardBtn").onclick = () => {
+      document.getElementById("modalContent").innerHTML = `
+        <span class="fc-badge gold">CANLI HAKEM KARTI (10-POINT MUST)</span>
+        <h3 style="margin:0.6rem 0 0.25rem;">Emirhan Kaya vs Mateusz Kowalski</h3>
+        <p style="color:var(--text-muted); font-size:0.84rem; margin-bottom:0.85rem;">5 rauntluk kemer maçını kendi gözünüzden puanlayın:</p>
+        ${[1, 2, 3, 4, 5].map(r => `
+          <div class="score-round-row">
+            <strong>${r}. Raunt</strong>
+            <select class="round-score-sel" onchange="calcScorecard()">
+              <option value="10-9">10 - 9 Emirhan Kaya</option>
+              <option value="9-10">9 - 10 Mateusz Kowalski</option>
+              <option value="10-8">10 - 8 Emirhan Kaya</option>
+              <option value="8-10">8 - 10 Mateusz Kowalski</option>
+              <option value="10-10">10 - 10 Berabere</option>
+            </select>
+          </div>
+        `).join("")}
+        <div id="scorecardResult" style="margin-top:1rem; padding:0.9rem; background:var(--bg-main); border:1px solid var(--border); border-radius:10px; text-align:center; font-weight:800; color:var(--gold-light);">
+          Toplam Skor: Emirhan Kaya 50 - 45 Mateusz Kowalski
+        </div>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    };
 
-        const newsData = [
-            {
-                id: 1,
-                category: 'Analiz',
-                date: '15 Aralık 2026',
-                readTime: '4 dk okuma',
-                title: 'Taktik Masa: Kaan Yılmaz’ın Alçak Tekmeleri Volkov’un Güreş Baskısını Durdurabilir mi?',
-                summary: 'ARENA 312 ana maçı öncesinde iki elit sporcunun mesafe kontrolü, kafes kenarı savunması ve 5 rauntluk kondisyon verilerini mercek altına aldık.',
-                content: `Orta sıklet zirvesinde gerçekleşecek Kaan Yılmaz - Viktor Volkov eşleşmesi, klasik bir "elit ayakta dövüşçü (striker) vs. baskıcı güreşçi (grappler)" satrancına sahne olacak.\n\nİstatistikler, Kaan Yılmaz'ın dakika başına 5.42 isabetli darbe ile sıkletinin en yüksek hacimli vuruş yapan sporcusu olduğunu gösteriyor. Özellikle ön bacağa attığı sert baldır tekmeleri (calf kicks), rakiplerinin patlayıcı çift dalış (double-leg takedown) girişimlerini ilk iki rauntta %40 oranında yavaşlatıyor.\n\nDiğer yanda Viktor Volkov, %62'lik yer indirme başarısı ve üst pozisyondaki boğucu kontrol süresiyle tanınıyor. Volkov'un bu maçtaki anahtarı, kafes merkezini vermemek ve Yılmaz'ı sırtı kafese dayalı pozisyonda tutarak kombinasyon açmasını engellemek olacak.`,
-                badgeColor: 'text-arena-gold border-arena-gold/30 bg-arena-gold/10'
-            },
-            {
-                id: 2,
-                category: 'Etkinlik',
-                date: '14 Aralık 2026',
-                readTime: '3 dk okuma',
-                title: 'ARENA 312 İstanbul Tartı Töreni ve Basın Toplantısı Programı Açıklandı',
-                summary: 'Sinan Erdem Spor Salonu’nda gerçekleşecek dev organizasyon öncesinde taraftara açık yüzleşme (face-off) etkinliğinin detayları belli oldu.',
-                content: `ARENA MMA yönetimi, İstanbul Şampiyonluk Gecesi öncesindeki resmi medya takvimini duyurdu. Perşembe günü saat 18:00'de başlayacak basın toplantısında ana kartta yer alan 8 sporcu ilk kez karşı karşıya gelecek.\n\nCuma sabahı yapılacak resmi tartıların ardından, saat 19:00'da tüm sporseverlerin ücretsiz katılımına açık seremonik tartı ve yüzleşme (face-off) töreni düzenlenecek. Organizasyon yetkilileri, İstanbul biletlerinin %96'sının tükendiğini ve geceye 15.000'in üzerinde seyirci beklendiğini açıkladı.`,
-                badgeColor: 'text-arena-red border-arena-red/30 bg-arena-red/10'
-            },
-            {
-                id: 3,
-                category: 'Röportaj',
-                date: '12 Aralık 2026',
-                readTime: '5 dk okuma',
-                title: 'Emre Karahan: "İstanbul’da Kazanacağım Galibiyet Beni Doğrudan Kemer Maçına Taşıyacak"',
-                summary: 'Hafif sıklet 3 numarası Emre Karahan, Brezilyalı jiu-jitsu uzmanı Rafael Costa maçı öncesi hazırlık kampını ARENA MMA’ya anlattı.',
-                content: `Hafif sıklette 5 maçlık galibiyet serisi yakalayan Emre Karahan, kendi seyircisi önünde kariyerinin en önemli sınavlarından birine çıkıyor.\n\nARENA MMA mikrofonlarına konuşan Karahan: "Rafael Costa yer oyununda çok tehlikeli bir siyah kuşak, buna saygı duyuyorum. Ancak bu kamp döneminde hem güreş savunmamı hem de ayaktaki hızımı bambaşka bir seviyeye taşıdım. İstanbul atmosferinde o kafese girdiğimde kimse beni durduramaz. Cumartesi gecesi gecenin maçı ödülünü alıp unvan maçını isteyeceğim" ifadelerini kullandı.`,
-                badgeColor: 'text-emerald-400 border-emerald-400/30 bg-emerald-400/10'
-            },
-            {
-                id: 4,
-                category: 'Analiz',
-                date: '10 Aralık 2026',
-                readTime: '4 dk okuma',
-                title: 'Ağır Sıklette Nakavt Alarmı: Marcus Vance ve Giorgi Beridze İstatistikleri',
-                summary: 'Toplam 21 nakavt galibiyetine sahip iki dev ismin karşılaşmasında hakem kararının çıkma ihtimali istatistiksel olarak %12’nin altında.',
-                content: `ARENA 312 ana kartının en yüksek ağırlıklı müsabakasında iki ağır siklet bitiricisi kozlarını paylaşacak. Amerikalı Marcus Vance, profesyonel kariyerindeki 15 galibiyetin 13'ünü nakavtla elde ederken, maçlarının ortalama süresi yalnızca 6 dakika 14 saniye.\n\nGürcü temsilcisi Giorgi Beridze ise güçlü judo temeli ve sert sol kroşeleriyle dikkat çekiyor. İki sporcunun da ilk raunttan itibaren yüksek riskli vuruş değişimlerine girmesi bekleniyor.`,
-                badgeColor: 'text-arena-gold border-arena-gold/30 bg-arena-gold/10'
-            },
-            {
-                id: 5,
-                category: 'Etkinlik',
-                date: '08 Aralık 2026',
-                readTime: '2 dk okuma',
-                title: 'Yeni Nesil Eldiven Teknolojisi ARENA 312 ile Kullanıma Sunuluyor',
-                summary: 'Sporcu sağlığını korumak ve göz parmak temaslarını en aza indirmek amacıyla geliştirilen yeni ergonomik dövüş eldivenleri onaylandı.',
-                content: `ARENA MMA Spor Komisyonu, müsabakalarda parmakların doğal olarak içe kıvrılmasını sağlayan yeni nesil ergonomik eldivenlerin ARENA 312 gecesinden itibaren zorunlu olacağını duyurdu. Yapılan testlerde bu tasarımın istem dışı göz temaslarını %65 oranında azalttığı ve bilek stabilitesini artırdığı kanıtlandı.`,
-                badgeColor: 'text-arena-red border-arena-red/30 bg-arena-red/10'
-            },
-            {
-                id: 6,
-                category: 'Röportaj',
-                date: '05 Aralık 2026',
-                readTime: '4 dk okuma',
-                title: 'Viktor Volkov: "Kemerin Yeni Sahibi Olmak İçin İstanbul’a Geliyorum"',
-                summary: '19 maçtır bileği bükülmeyen Sırp meydan okuyucu Viktor Volkov, şampiyon Kaan Yılmaz’a iddialı mesajlar gönderdi.',
-                content: `Yenilgisiz unvanıyla orta sıklet sıralamasının 1 numarasına yerleşen Viktor Volkov, deplasman atmosferinin kendisini daha da motive ettiğini belirtti: "15 bin kişinin rakibimi destekleyecek olması umurumda değil. Kafes kapısı kapandığında içeride sadece ikimiz olacağız. Kaan harika bir şampiyon ama 5 raunt boyunca benim tempoma dayanamayacak."`,
-                badgeColor: 'text-emerald-400 border-emerald-400/30 bg-emerald-400/10'
-            }
-        ];
+    function calcScorecard() {
+      let s1 = 0, s2 = 0;
+      document.querySelectorAll(".round-score-sel").forEach(sel => {
+        const [a, b] = sel.value.split("-").map(Number);
+        s1 += a;
+        s2 += b;
+      });
+      const resEl = document.getElementById("scorecardResult");
+      if (s1 > s2) {
+        resEl.textContent = `Toplam Skor: Emirhan Kaya ${s1} - ${s2} Mateusz Kowalski (Kazanan: Emirhan)`;
+      } else if (s2 > s1) {
+        resEl.textContent = `Toplam Skor: Emirhan Kaya ${s1} - ${s2} Mateusz Kowalski (Kazanan: Kowalski)`;
+      } else {
+        resEl.textContent = `Toplam Skor: ${s1} - ${s2} (Berabere)`;
+      }
+    }
 
-        // ==========================================
-        // 2. CANLI GERİ SAYIM SAYACI (HERO)
-        // ==========================================
-        // Dinamik gelecek tarih (Şu andan itibaren 4 gün, 5 saat, 42 dakika sonrası)
-        const targetEventDate = new Date(Date.now() + (4 * 24 * 60 * 60 * 1000) + (5 * 60 * 60 * 1000) + (42 * 60 * 1000));
+    // Ticket Modal
+    document.getElementById("ticketBtn").onclick = () => {
+      document.getElementById("modalContent").innerHTML = `
+        <span class="fc-badge gold">ARENA 312 • İSTANBUL</span>
+        <h3 style="margin:0.65rem 0 0.35rem;">Bilet &amp; VIP Deneyim Paketleri</h3>
+        <p style="color:var(--text-muted); font-size:0.86rem;">Ülker Spor ve Etkinlik Salonu için kategori seçin:</p>
+        <div class="ticket-option">
+          <div>
+            <strong>Üst Tribün</strong>
+            <div style="font-size:0.78rem; color:var(--text-muted);">Geniş salon görüş açısı</div>
+          </div>
+          <button class="btn" style="padding:0.48rem 0.95rem;" onclick="reserveTicket('Üst Tribün')">750 ₺</button>
+        </div>
+        <div class="ticket-option">
+          <div>
+            <strong>Alt Tribün &amp; Giriş Koridoru</strong>
+            <div style="font-size:0.78rem; color:var(--text-muted);">Sporcu çıkış tüneline yakın blok</div>
+          </div>
+          <button class="btn" style="padding:0.48rem 0.95rem;" onclick="reserveTicket('Alt Tribün')">1.650 ₺</button>
+        </div>
+        <div class="ticket-option" style="border-color:rgba(245,158,11,0.45);">
+          <div>
+            <strong style="color:var(--gold);">VIP Kafes Kenarı</strong>
+            <div style="font-size:0.78rem; color:var(--text-muted);">İlk 3 sıra + Tartı töreni özel girişi</div>
+          </div>
+          <button class="btn" style="padding:0.48rem 0.95rem;" onclick="reserveTicket('VIP Kafes Kenarı')">4.500 ₺</button>
+        </div>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    };
 
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = targetEventDate.getTime() - now;
+    function reserveTicket(tier) {
+      document.getElementById("modalBackdrop").classList.remove("open");
+      showToast(`${tier} kategorisi için ön rezervasyon talebi alındı!`);
+    }
 
-            if (distance <= 0) {
-                document.getElementById('cd-days').textContent = '00';
-                document.getElementById('cd-hours').textContent = '00';
-                document.getElementById('cd-minutes').textContent = '00';
-                document.getElementById('cd-seconds').textContent = '00';
-                return;
-            }
+    // Countdown Tick
+    setInterval(() => {
+      if (activeCountdownSeconds <= 0) return;
+      activeCountdownSeconds--;
+      const d = Math.floor(activeCountdownSeconds / 86400);
+      const h = Math.floor((activeCountdownSeconds % 86400) / 3600);
+      const m = Math.floor((activeCountdownSeconds % 3600) / 60);
+      const s = activeCountdownSeconds % 60;
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }, 1000);
 
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    // Event Listeners
+    document.querySelectorAll("[data-ev]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-ev]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderEvent(btn.dataset.ev);
+      });
+    });
 
-            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
-            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
-        }
+    document.querySelectorAll("[data-card]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-card]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderFights(btn.dataset.card);
+      });
+    });
 
-        // Tarih etiketini dinamik olarak Türkçe formatta yazdır
-        const dateOptions = { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' };
-        document.getElementById('eventDateDisplay').textContent = targetEventDate.toLocaleDateString('tr-TR', dateOptions) + ' • 22:00';
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
+    document.querySelectorAll("[data-rweight]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-rweight]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        rosterFilter = btn.dataset.rweight;
+        renderRoster();
+      });
+    });
 
-        // Hatırlatıcı Butonu Etkileşimi
-        let reminderSet = false;
-        document.getElementById('reminderBtn').addEventListener('click', function () {
-            reminderSet = !reminderSet;
-            const icon = document.getElementById('reminderIcon');
-            const text = document.getElementById('reminderText');
+    document.getElementById("fighterSearch").addEventListener("input", renderRoster);
 
-            if (reminderSet) {
-                this.classList.remove('from-arena-red', 'to-arena-redDark');
-                this.classList.add('from-emerald-600', 'to-emerald-700');
-                icon.className = 'fas fa-check-circle';
-                text.textContent = 'Hatırlatıcı Aktif';
-                showToast('ARENA 312 İstanbul için etkinlik hatırlatıcısı oluşturuldu!', 'success');
-            } else {
-                this.classList.add('from-arena-red', 'to-arena-redDark');
-                this.classList.remove('from-emerald-600', 'to-emerald-700');
-                icon.className = 'fas fa-bell';
-                text.textContent = 'Hatırlatıcı Oluştur';
-                showToast('Etkinlik hatırlatıcısı iptal edildi.', 'info');
-            }
-        });
+    document.querySelectorAll("[data-weight]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-weight]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderRankings(btn.dataset.weight);
+      });
+    });
 
-        // ==========================================
-        // 3. ETKİLEŞİMLİ MAÇ KARTI & SPORCU MODALI
-        // ==========================================
-        let currentFightTab = 'main';
+    document.querySelectorAll("[data-cat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-cat]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderNews(btn.dataset.cat);
+      });
+    });
 
-        function switchFightTab(tab) {
-            currentFightTab = tab;
-            const mainBtn = document.getElementById('tab-main');
-            const prelimBtn = document.getElementById('tab-prelims');
+    document.getElementById("sharePicksBtn").onclick = () => {
+      const entries = Object.values(userPicks).filter(e => e && e.fighter);
+      if (entries.length === 0) {
+        showToast("Paylaşmak için önce en az bir maç seçin.");
+        return;
+      }
+      const lines = entries.map(e => `- ${fightersDB[e.fighter].name}${e.method ? ' (' + e.method + ')' : ''}`).join("\n");
+      const summary = `ARENA MMA Tahmin Kartım:\n${lines}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).then(() => {
+          showToast("Tahmin kartın panoya kopyalandı!");
+        }).catch(() => showToast("Tahmin kartın hazır!"));
+      } else {
+        showToast("Tahmin kartın hazır!");
+      }
+    };
 
-            if (tab === 'main') {
-                mainBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-arena-red text-white shadow';
-                prelimBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-gray-400 hover:text-white';
-            } else {
-                prelimBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-arena-red text-white shadow';
-                mainBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-gray-400 hover:text-white';
-            }
+    document.getElementById("clearPicksBtn").onclick = () => {
+      userPicks = {};
+      safeStorageSet("arena_picks_v3", userPicks);
+      renderFights(currentCardTab);
+      updateFanPoints();
+      showToast("Tahmin seçimleri sıfırlandı.");
+    };
 
-            renderFightCard();
-        }
+    document.getElementById("resetBracketBtn").onclick = () => {
+      bracketState = { sf1: null, sf2: null, champ: null };
+      safeStorageSet("arena_bracket_v1", bracketState);
+      renderBracket();
+      updateFanPoints();
+      showToast("Turnuva ağacı sıfırlandı.");
+    };
 
-        function renderFightCard() {
-            const container = document.getElementById('fightCardContainer');
-            const bouts = fightData[currentFightTab];
+    document.getElementById("reminderBtn").onclick = () => {
+      showToast(`${eventsDB[currentEventKey].title} için hatırlatıcı kaydedildi!`);
+    };
 
-            container.innerHTML = bouts.map(bout => `
-                <div onclick="openBoutModal('${bout.id}')" class="cursor-pointer group rounded-2xl bg-arena-card hover:bg-arena-cardHover border ${bout.isTitleFight ? 'border-arena-gold/50' : 'border-arena-border'} hover:border-arena-red/60 p-4 sm:p-5 transition-all shadow-md">
-                    <!-- Üst Bilgi Satırı -->
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-arena-border/70 text-xs">
-                        <span class="font-bold uppercase tracking-wider ${bout.isTitleFight ? 'text-arena-gold' : 'text-gray-400'}">
-                            ${bout.isTitleFight ? '<i class="fas fa-crown mr-1"></i>' : ''}${bout.weightClass}
-                        </span>
-                        <div class="flex items-center gap-3">
-                            <span class="text-gray-400">${bout.rounds}</span>
-                            <span class="text-arena-red font-semibold group-hover:underline flex items-center gap-1">
-                                İstatistikler <i class="fas fa-external-link-alt text-[10px]"></i>
-                            </span>
-                        </div>
-                    </div>
+    document.getElementById("closeModal").onclick = () => {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    };
 
-                    <!-- Sporcu Eşleşme Satırı -->
-                    <div class="grid grid-cols-11 items-center gap-2">
-                        <!-- Sol Sporcu -->
-                        <div class="col-span-5 flex items-center gap-3">
-                            <div class="hidden sm:flex w-12 h-12 rounded-xl bg-arena-bg border border-arena-border items-center justify-center font-display font-bold text-lg text-white shrink-0 group-hover:border-arena-gold transition-colors">
-                                ${bout.fighterA.name.split(' ').map(n => n[0]).join('')}
-                            </div>
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${bout.fighterA.rank === 'ŞAMPİYON' ? 'bg-arena-gold text-black' : 'bg-arena-bg text-gray-300 border border-arena-border'}">${bout.fighterA.rank}</span>
-                                    <span class="text-xs text-gray-400 truncate">${bout.fighterA.country}</span>
-                                </div>
-                                <h4 class="font-display text-base sm:text-lg font-bold text-white uppercase truncate mt-0.5 group-hover:text-arena-gold transition-colors">${bout.fighterA.name}</h4>
-                                <span class="text-xs font-mono text-gray-400">${bout.fighterA.record}</span>
-                            </div>
-                        </div>
+    document.getElementById("modalBackdrop").onclick = (e) => {
+      if (e.target.id === "modalBackdrop") {
+        document.getElementById("modalBackdrop").classList.remove("open");
+      }
+    };
 
-                        <!-- Orta VS -->
-                        <div class="col-span-1 text-center">
-                            <span class="font-display text-base sm:text-xl font-black italic text-arena-red">VS</span>
-                        </div>
-
-                        <!-- Sağ Sporcu -->
-                        <div class="col-span-5 flex items-center justify-end gap-3 text-right">
-                            <div class="min-w-0">
-                                <div class="flex items-center justify-end gap-1.5">
-                                    <span class="text-xs text-gray-400 truncate">${bout.fighterB.country}</span>
-                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-arena-bg text-gray-300 border border-arena-border">${bout.fighterB.rank}</span>
-                                </div>
-                                <h4 class="font-display text-base sm:text-lg font-bold text-white uppercase truncate mt-0.5 group-hover:text-arena-red transition-colors">${bout.fighterB.name}</h4>
-                                <span class="text-xs font-mono text-gray-400">${bout.fighterB.record}</span>
-                            </div>
-                            <div class="hidden sm:flex w-12 h-12 rounded-xl bg-arena-bg border border-arena-border items-center justify-center font-display font-bold text-lg text-white shrink-0 group-hover:border-arena-red transition-colors">
-                                ${bout.fighterB.name.split(' ').map(n => n[0]).join('')}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function openBoutModal(boutId) {
-            const allBouts = [...fightData.main, ...fightData.prelims];
-            const bout = allBouts.find(b => b.id === boutId);
-            if (!bout) return;
-
-            document.getElementById('modalWeightClass').textContent = `${bout.weightClass} • ${bout.rounds}`;
-            const a = bout.fighterA;
-            const b = bout.fighterB;
-
-            const totalWinsA = a.winsBreakdown.ko + a.winsBreakdown.sub + a.winsBreakdown.dec;
-            const totalWinsB = b.winsBreakdown.ko + b.winsBreakdown.sub + b.winsBreakdown.dec;
-
-            document.getElementById('boutModalBody').innerHTML = `
-                <!-- Sporcu Başlıkları -->
-                <div class="grid grid-cols-11 items-center text-center pb-5 border-b border-arena-border">
-                    <div class="col-span-5">
-                        <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-arena-gold/20 text-arena-gold mb-1">${a.rank}</span>
-                        <h4 class="font-display text-xl sm:text-2xl font-bold text-white uppercase">${a.name}</h4>
-                        <p class="text-xs text-arena-gold italic">"${a.nickname}"</p>
-                        <p class="text-xs text-gray-400 mt-1">${a.country} • <span class="font-mono text-white font-bold">${a.record}</span></p>
-                    </div>
-                    <div class="col-span-1">
-                        <span class="font-display text-2xl font-black italic text-arena-red">VS</span>
-                    </div>
-                    <div class="col-span-5">
-                        <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-arena-red/20 text-arena-red mb-1">${b.rank}</span>
-                        <h4 class="font-display text-xl sm:text-2xl font-bold text-white uppercase">${b.name}</h4>
-                        <p class="text-xs text-arena-red italic">"${b.nickname}"</p>
-                        <p class="text-xs text-gray-400 mt-1">${b.country} • <span class="font-mono text-white font-bold">${b.record}</span></p>
-                    </div>
-                </div>
-
-                <!-- Fiziksel Özellikler ve Performans Tablosu -->
-                <div class="space-y-2.5 text-sm">
-                    <div class="flex justify-between items-center py-2 px-3 rounded-lg bg-arena-bg">
-                        <span class="font-bold text-white">${a.age} Yaş</span>
-                        <span class="text-xs uppercase tracking-wider text-gray-400">Yaş</span>
-                        <span class="font-bold text-white">${b.age} Yaş</span>
-                    </div>
-                    <div class="flex justify-between items-center py-2 px-3 rounded-lg bg-arena-bg">
-                        <span class="font-bold text-white">${a.height}</span>
-                        <span class="text-xs uppercase tracking-wider text-gray-400">Boy</span>
-                        <span class="font-bold text-white">${b.height}</span>
-                    </div>
-                    <div class="flex justify-between items-center py-2 px-3 rounded-lg bg-arena-bg">
-                        <span class="font-bold text-white">${a.reach}</span>
-                        <span class="text-xs uppercase tracking-wider text-gray-400">Uzanma Mesafesi (Reach)</span>
-                        <span class="font-bold text-white">${b.reach}</span>
-                    </div>
-                    <div class="flex justify-between items-center py-2 px-3 rounded-lg bg-arena-bg">
-                        <span class="font-semibold text-gray-200">${a.stance}</span>
-                        <span class="text-xs uppercase tracking-wider text-gray-400">Dövüş Gardı</span>
-                        <span class="font-semibold text-gray-200">${b.stance}</span>
-                    </div>
-                    <div class="flex justify-between items-center py-2 px-3 rounded-lg bg-arena-bg">
-                        <span class="font-bold text-arena-gold">${a.sigStrikesPerMin}</span>
-                        <span class="text-xs uppercase tracking-wider text-gray-400">Dakika Başına İsabetli Darbe</span>
-                        <span class="font-bold text-arena-red">${b.sigStrikesPerMin}</span>
-                    </div>
-                    <div class="flex justify-between items-center py-2 px-3 rounded-lg bg-arena-bg">
-                        <span class="font-bold text-arena-gold">${a.takedownAcc}</span>
-                        <span class="text-xs uppercase tracking-wider text-gray-400">Yere İndirme Başarısı</span>
-                        <span class="font-bold text-arena-red">${b.takedownAcc}</span>
-                    </div>
-                </div>
-
-                <!-- Galibiyet Dağılımı -->
-                <div class="pt-2">
-                    <h5 class="text-xs font-bold uppercase tracking-wider text-gray-400 text-center mb-3">Galibiyet Yöntemi Dağılımı</h5>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="p-3.5 rounded-xl bg-arena-bg border border-arena-border space-y-2 text-xs">
-                            <p class="font-bold text-white text-center border-b border-arena-border pb-1.5">${a.name} (${totalWinsA} Galibiyet)</p>
-                            <div class="flex justify-between"><span>KO / TKO:</span><span class="font-bold text-arena-gold">${a.winsBreakdown.ko}</span></div>
-                            <div class="flex justify-between"><span>Pes Ettirme (Sub):</span><span class="font-bold text-emerald-400">${a.winsBreakdown.sub}</span></div>
-                            <div class="flex justify-between"><span>Hakem Kararı:</span><span class="font-bold text-gray-300">${a.winsBreakdown.dec}</span></div>
-                        </div>
-                        <div class="p-3.5 rounded-xl bg-arena-bg border border-arena-border space-y-2 text-xs">
-                            <p class="font-bold text-white text-center border-b border-arena-border pb-1.5">${b.name} (${totalWinsB} Galibiyet)</p>
-                            <div class="flex justify-between"><span>KO / TKO:</span><span class="font-bold text-arena-red">${b.winsBreakdown.ko}</span></div>
-                            <div class="flex justify-between"><span>Pes Ettirme (Sub):</span><span class="font-bold text-emerald-400">${b.winsBreakdown.sub}</span></div>
-                            <div class="flex justify-between"><span>Hakem Kararı:</span><span class="font-bold text-gray-300">${b.winsBreakdown.dec}</span></div>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            const modal = document.getElementById('boutModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeBoutModal() {
-            const modal = document.getElementById('boutModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // ==========================================
-        // 4. SIKLET SIRALAMALARI (RANKINGS)
-        // ==========================================
-        function renderRankings(divisionKey) {
-            // Sekme buton stillerini güncelle
-            document.querySelectorAll('.rank-tab').forEach(btn => {
-                btn.className = 'rank-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-arena-card text-gray-400 hover:text-white border border-arena-border transition-all';
-            });
-            const activeTab = document.getElementById(`rank-tab-${divisionKey}`);
-            if (activeTab) {
-                activeTab.className = 'rank-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-arena-red text-white transition-all shadow-lg shadow-arena-red/20';
-            }
-
-            const data = rankingsData[divisionKey];
-            const container = document.getElementById('rankingsDisplay');
-
-            const getTrendIcon = (trend) => {
-                if (trend === 'up') return '<span class="text-emerald-400 text-xs font-bold" title="Yükselişte"><i class="fas fa-caret-up"></i> 1</span>';
-                if (trend === 'down') return '<span class="text-arena-red text-xs font-bold" title="Geriledi"><i class="fas fa-caret-down"></i> 1</span>';
-                return '<span class="text-gray-500 text-xs" title="Sırası Sabit">—</span>';
-            };
-
-            container.innerHTML = `
-                <!-- Sol Kart: Sıklet Şampiyonu -->
-                <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-arena-card via-[#171a22] to-arena-bg border border-arena-gold/50 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-xl">
-                    <div class="absolute -right-6 -top-6 text-arena-gold/10 text-9xl pointer-events-none">
-                        <i class="fas fa-crown"></i>
-                    </div>
-                    <div>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-arena-gold text-black text-xs font-extrabold uppercase tracking-wider">
-                            <i class="fas fa-trophy"></i> DÜNYA ŞAMPİYONU
-                        </span>
-                        <p class="text-xs text-gray-400 uppercase tracking-widest mt-4">${data.divisionName}</p>
-                        <h3 class="font-display text-3xl sm:text-4xl font-bold text-white uppercase mt-1">${data.champion.name}</h3>
-                        <p class="text-sm text-gray-300 mt-1">${data.champion.country}</p>
-                    </div>
-
-                    <div class="mt-8 pt-6 border-t border-arena-border flex items-center justify-between">
-                        <div>
-                            <span class="text-[11px] uppercase text-gray-400 block">Profesyonel Rekor</span>
-                            <span class="font-mono text-xl font-bold text-arena-gold">${data.champion.record}</span>
-                        </div>
-                        <div class="text-right">
-                            <span class="text-[11px] uppercase text-gray-400 block">Unvan Durumu</span>
-                            <span class="text-sm font-semibold text-white">${data.champion.defenses}</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Sağ Liste: İlk 5 Meydan Okuyucu -->
-                <div class="lg:col-span-7 rounded-2xl bg-arena-card border border-arena-border p-6 flex flex-col justify-between">
-                    <div class="flex items-center justify-between pb-3 mb-3 border-b border-arena-border text-xs font-bold uppercase tracking-wider text-gray-400">
-                        <span>Sıra & Sporcu</span>
-                        <span>Rekor / Değişim</span>
-                    </div>
-                    <div class="divide-y divide-arena-border/60">
-                        ${data.contenders.map(c => `
-                            <div class="py-3.5 flex items-center justify-between gap-4 hover:bg-arena-bg/50 px-2 rounded-lg transition-colors">
-                                <div class="flex items-center gap-4">
-                                    <span class="font-display text-xl font-bold ${c.rank === 1 ? 'text-arena-red' : 'text-gray-400'} w-6 text-center">#${c.rank}</span>
-                                    <div>
-                                        <h4 class="font-display text-lg font-bold text-white uppercase leading-none">${c.name}</h4>
-                                        <span class="text-xs text-gray-400 mt-1 inline-block">${c.country}</span>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-4">
-                                    <span class="font-mono text-sm font-semibold text-gray-200">${c.record}</span>
-                                    <div class="w-8 text-right">${getTrendIcon(c.trend)}</div>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
-        }
-
-        // ==========================================
-        // 5. CANLI TARAFTAR TAHMİN ANKETİ
-        // ==========================================
-        let pollState = {
-            votesA: 8596,
-            votesB: 6224,
-            userChoice: null
-        };
-
-        function castVote(choice) {
-            if (pollState.userChoice) return;
-            pollState.userChoice = choice;
-            if (choice === 'fighterA') pollState.votesA++;
-            if (choice === 'fighterB') pollState.votesB++;
-
-            updatePollUI();
-            showToast('Tahmininiz canlı ankete eklendi!', 'success');
-        }
-
-        function resetVote() {
-            if (pollState.userChoice === 'fighterA') pollState.votesA--;
-            if (pollState.userChoice === 'fighterB') pollState.votesB--;
-            pollState.userChoice = null;
-
-            document.getElementById('pollOptions').classList.remove('hidden');
-            document.getElementById('pollResults').classList.add('hidden');
-        }
-
-        function updatePollUI() {
-            const total = pollState.votesA + pollState.votesB;
-            const pctA = Math.round((pollState.votesA / total) * 100);
-            const pctB = 100 - pctA;
-
-            document.getElementById('totalVotesBadge').textContent = `${total.toLocaleString('tr-TR')} Oy`;
-            document.getElementById('percentA').textContent = `%${pctA}`;
-            document.getElementById('percentB').textContent = `%${pctB}`;
-            document.getElementById('barA').style.width = `${pctA}%`;
-            document.getElementById('barB').style.width = `${pctB}%`;
-            document.getElementById('votesCountA').textContent = `${pollState.votesA.toLocaleString('tr-TR')} oy`;
-            document.getElementById('votesCountB').textContent = `${pollState.votesB.toLocaleString('tr-TR')} oy`;
-
-            document.getElementById('userPickA').classList.toggle('hidden', pollState.userChoice !== 'fighterA');
-            document.getElementById('userPickB').classList.toggle('hidden', pollState.userChoice !== 'fighterB');
-
-            document.getElementById('pollOptions').classList.add('hidden');
-            document.getElementById('pollResults').classList.remove('hidden');
-        }
-
-        // ==========================================
-        // 6. HABERLER VE ANALİZLER
-        // ==========================================
-        function filterNews(category) {
-            document.querySelectorAll('.news-cat-btn').forEach(btn => {
-                btn.className = 'news-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-arena-card text-gray-300 hover:text-white border border-arena-border transition-all';
-            });
-            const activeBtn = document.getElementById(`news-cat-${category}`);
-            if (activeBtn) {
-                activeBtn.className = 'news-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-black transition-all';
-            }
-
-            const filtered = category === 'all' ? newsData : newsData.filter(item => item.category === category);
-            const grid = document.getElementById('newsGrid');
-
-            grid.innerHTML = filtered.map(news => `
-                <article onclick="openNewsModal(${news.id})" class="cursor-pointer group rounded-2xl bg-arena-card hover:bg-arena-cardHover border border-arena-border hover:border-arena-gold/50 p-6 flex flex-col justify-between transition-all shadow-lg">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="px-2.5 py-1 rounded text-[11px] font-bold uppercase border ${news.badgeColor}">${news.category}</span>
-                            <span class="text-xs text-gray-500">${news.date}</span>
-                        </div>
-                        <h3 class="font-display text-xl font-bold text-white leading-snug group-hover:text-arena-gold transition-colors">
-                            ${news.title}
-                        </h3>
-                        <p class="text-sm text-gray-400 mt-3 line-clamp-3 leading-relaxed">
-                            ${news.summary}
-                        </p>
-                    </div>
-                    <div class="pt-5 mt-5 border-t border-arena-border/70 flex items-center justify-between text-xs">
-                        <span class="text-gray-500"><i class="far fa-clock mr-1"></i> ${news.readTime}</span>
-                        <span class="font-bold text-arena-red group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                            Devamını Oku <i class="fas fa-arrow-right text-[10px]"></i>
-                        </span>
-                    </div>
-                </article>
-            `).join('');
-        }
-
-        function openNewsModal(newsId) {
-            const article = newsData.find(n => n.id === newsId);
-            if (!article) return;
-
-            document.getElementById('newsModalCategory').textContent = article.category;
-            const paragraphs = article.content.split('\n\n').map(p => `<p class="text-gray-300 leading-relaxed text-sm sm:text-base">${p}</p>`).join('');
-
-            document.getElementById('newsModalBody').innerHTML = `
-                <div class="flex items-center gap-3 text-xs text-gray-400">
-                    <span><i class="far fa-calendar-alt mr-1 text-arena-gold"></i> ${article.date}</span>
-                    <span>•</span>
-                    <span><i class="far fa-clock mr-1 text-arena-red"></i> ${article.readTime}</span>
-                </div>
-                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white uppercase leading-tight">${article.title}</h2>
-                <div class="p-4 rounded-xl bg-arena-bg border-l-4 border-arena-gold text-sm text-gray-200 font-medium">
-                    ${article.summary}
-                </div>
-                <div class="space-y-4 pt-2">
-                    ${paragraphs}
-                </div>
-            `;
-
-            const modal = document.getElementById('newsModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeNewsModal() {
-            const modal = document.getElementById('newsModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // ==========================================
-        // 7. GENEL UI YARDIMCILARI (MOBİL MENÜ, TOAST, FORM)
-        // ==========================================
-        // Mobil Menü Aç/Kapat
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const mobileMenuIcon = document.getElementById('mobileMenuIcon');
-
-        mobileMenuBtn.addEventListener('click', () => {
-            const isHidden = mobileMenu.classList.toggle('hidden');
-            mobileMenuIcon.className = isHidden ? 'fas fa-bars text-lg' : 'fas fa-times text-lg';
-        });
-
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                mobileMenuIcon.className = 'fas fa-bars text-lg';
-            });
-        });
-
-        // Bülten Formu Gönderimi
-        document.getElementById('newsletterForm').addEventListener('submit', function (e) {
-            e.preventDefault();
-            const emailInput = document.getElementById('newsletterEmail');
-            if (emailInput.value.trim()) {
-                showToast(`${emailInput.value} adresi haftalık ARENA MMA bültenine kaydedildi!`, 'success');
-                emailInput.value = '';
-            }
-        });
-
-        // Özel Bildirim (Toast) Sistemi
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            const borderColor = type === 'success' ? 'border-emerald-500/60' : 'border-arena-gold/60';
-            const iconClass = type === 'success' ? 'fas fa-check-circle text-emerald-400' : 'fas fa-info-circle text-arena-gold';
-
-            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl bg-arena-card border ${borderColor} text-white text-xs sm:text-sm font-medium shadow-2xl transition-all duration-300 translate-y-2 opacity-0`;
-            toast.innerHTML = `<i class="${iconClass} text-base"></i><span>${message}</span>`;
-
-            container.appendChild(toast);
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
-        }
-
-        // Modal dışına tıklayınca veya ESC tuşuna basınca kapatma
-        window.addEventListener('click', (e) => {
-            if (e.target === document.getElementById('boutModal')) closeBoutModal();
-            if (e.target === document.getElementById('newsModal')) closeNewsModal();
-        });
-
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeBoutModal();
-                closeNewsModal();
-            }
-        });
-
-        // Sayfa Yüklendiğinde İlk Render İşlemleri
-        window.addEventListener('DOMContentLoaded', () => {
-            renderFightCard();
-            renderRankings('middleweight');
-            filterNews('all');
-        });
-    </script>
+    // Init
+    renderEvent("arena312");
+    renderBracket();
+    renderRoster();
+    renderRankings("p4p");
+    renderNews("Tümü");
+    updateFanPoints();
+  </script>
 </body>
 </html>
